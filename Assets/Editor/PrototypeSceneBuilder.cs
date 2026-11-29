@@ -204,6 +204,8 @@ public static class PrototypeSceneBuilder
             }
         }
 
+        CreatePitchMarkings();
+
         CreateFloodlight("Floodlight_NW", new Vector3(-23f, 0f, 20f));
         CreateFloodlight("Floodlight_NE", new Vector3(23f, 0f, 20f));
         CreateFloodlight("Floodlight_SW", new Vector3(-23f, 0f, -20f));
@@ -296,6 +298,41 @@ public static class PrototypeSceneBuilder
         return bat.transform;
     }
 
+    private static void CreatePitchMarkings()
+    {
+        Material white = MakeMaterial("PitchLineMaterial", Color.white);
+        // Crease lines: bowling crease and popping crease at each end of the 22-yard strip.
+        float[] creaseZ = { -4.5f, -5.2f, 5.5f, 6.5f };
+        float[] creaseW = { 3.6f, 3.6f, 3.6f, 3.6f };
+        for (int i = 0; i < creaseZ.Length; i++)
+        {
+            GameObject line = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            line.name = "CreaseLine_" + i;
+            line.transform.position = new Vector3(0f, 0.06f, creaseZ[i]);
+            line.transform.localScale = new Vector3(creaseW[i], 0.01f, 0.05f);
+            line.GetComponent<Renderer>().sharedMaterial = white;
+        }
+        // Side lines of the pitch.
+        foreach (float x in new[] { -1.4f, 1.4f })
+        {
+            GameObject side = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            side.name = "PitchSideLine";
+            side.transform.position = new Vector3(x, 0.06f, 0.5f);
+            side.transform.localScale = new Vector3(0.05f, 0.01f, 12f);
+            side.GetComponent<Renderer>().sharedMaterial = white;
+        }
+        // Sight screens behind each end.
+        Material screen = MakeMaterial("SightScreenMaterial", new Color(0.92f, 0.94f, 0.97f));
+        foreach (float z in new[] { -12.5f, 13.5f })
+        {
+            GameObject panel = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            panel.name = "SightScreen";
+            panel.transform.position = new Vector3(0f, 1.5f, z);
+            panel.transform.localScale = new Vector3(4f, 3f, 0.15f);
+            panel.GetComponent<Renderer>().sharedMaterial = screen;
+        }
+    }
+
     private static void CreateStumps(Vector3 position, string name)
     {
         GameObject root = new GameObject(name);
@@ -309,6 +346,17 @@ public static class PrototypeSceneBuilder
             stump.transform.localScale = new Vector3(0.035f, 0.55f, 0.035f);
             stump.GetComponent<Renderer>().sharedMaterial = MakeMaterial("StumpMaterial", Color.white);
         }
+        // Two bails rest on top of the stumps.
+        for (int i = -1; i <= 0; i++)
+        {
+            GameObject bail = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            bail.name = "Bail";
+            bail.transform.SetParent(root.transform);
+            bail.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            bail.transform.localPosition = new Vector3(i * 0.09f - 0.09f, 1.13f, 0f);
+            bail.transform.localScale = new Vector3(0.02f, 0.09f, 0.02f);
+            bail.GetComponent<Renderer>().sharedMaterial = MakeMaterial("BailMaterial", new Color(0.95f, 0.85f, 0.4f));
+        }
     }
 
     private static CricketBall CreateBallPrefab()
@@ -320,8 +368,8 @@ public static class PrototypeSceneBuilder
 
         Rigidbody body = ball.AddComponent<Rigidbody>();
         body.mass = 0.16f;
-        body.drag = 0.02f;
-        body.angularDrag = 0.05f;
+        body.linearDamping = 0.02f;
+        body.angularDamping = 0.05f;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         body.interpolation = RigidbodyInterpolation.Interpolate;
 
@@ -360,7 +408,7 @@ public static class PrototypeSceneBuilder
         CricketMatchPauseController pauseController, CricketMatchSetupController matchSetup,
         CricketPostMatchMenuController postMatch)
     {
-        if (Object.FindObjectOfType<EventSystem>() == null)
+        if (Object.FindFirstObjectByType<EventSystem>() == null)
         {
             GameObject eventSystem = new GameObject("EventSystem");
             eventSystem.AddComponent<EventSystem>();
@@ -538,7 +586,7 @@ public static class PrototypeSceneBuilder
         RectTransform rect = buttonObject.GetComponent<RectTransform>();
         rect.anchorMin = anchor;
         rect.anchorMax = anchor;
-        rect.sizeDelta = new Vector2(180f, 76f);
+        rect.sizeDelta = new Vector2(240f, 84f);
         rect.anchoredPosition = Vector2.zero;
 
         Image image = buttonObject.GetComponent<Image>();
@@ -551,12 +599,17 @@ public static class PrototypeSceneBuilder
         RectTransform textRect = textObject.GetComponent<RectTransform>();
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
-        textRect.offsetMin = Vector2.zero;
-        textRect.offsetMax = Vector2.zero;
+        textRect.offsetMin = new Vector2(8f, 4f);
+        textRect.offsetMax = new Vector2(-8f, -4f);
         Text text = textObject.GetComponent<Text>();
         text.text = label;
         text.alignment = TextAnchor.MiddleCenter;
-        text.fontSize = 28;
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        text.resizeTextForBestFit = true;
+        text.resizeTextMinSize = 14;
+        text.resizeTextMaxSize = 28;
+        text.horizontalOverflow = HorizontalWrapMode.Wrap;
+        text.verticalOverflow = VerticalWrapMode.Truncate;
         text.color = Color.white;
     }
 
@@ -657,6 +710,8 @@ public static class PrototypeSceneBuilder
         Light light = lightObject.AddComponent<Light>();
         light.type = LightType.Directional;
         light.intensity = 1.15f;
+        light.shadows = LightShadows.Soft;
+        light.shadowStrength = 0.75f;
         lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
     }
 
