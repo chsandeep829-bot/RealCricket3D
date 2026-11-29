@@ -320,8 +320,8 @@ public static class PrototypeSceneBuilder
 
         Rigidbody body = ball.AddComponent<Rigidbody>();
         body.mass = 0.16f;
-        body.drag = 0.02f;
-        body.angularDrag = 0.05f;
+        body.linearDamping = 0.02f;
+        body.angularDamping = 0.05f;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         body.interpolation = RigidbodyInterpolation.Interpolate;
 
@@ -360,7 +360,7 @@ public static class PrototypeSceneBuilder
         CricketMatchPauseController pauseController, CricketMatchSetupController matchSetup,
         CricketPostMatchMenuController postMatch)
     {
-        if (Object.FindObjectOfType<EventSystem>() == null)
+        if (Object.FindFirstObjectByType<EventSystem>() == null)
         {
             GameObject eventSystem = new GameObject("EventSystem");
             eventSystem.AddComponent<EventSystem>();
