@@ -319,7 +319,9 @@ public class MatchManager : MonoBehaviour
 
         if (inningsNumber >= InningsCount)
         {
-            if (format == CricketMatchFormat.Test && target > runs) matchDraw = true;
+            // A side bowled out short of the target loses. Only running out of overs
+            // leaves a Test drawn.
+            if (format == CricketMatchFormat.Test && target > runs && wickets < 10) matchDraw = true;
             CompleteMatch();
             return;
         }
