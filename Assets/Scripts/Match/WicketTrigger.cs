@@ -4,8 +4,6 @@ using UnityEngine;
 public class WicketTrigger : MonoBehaviour
 {
     [SerializeField] private MatchManager matchManager;
-    [SerializeField] private bool disableAfterWicket = true;
-    private bool wicketRecorded;
 
     private void Reset()
     {
@@ -15,17 +13,17 @@ public class WicketTrigger : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         CricketBall ball = other.GetComponentInParent<CricketBall>();
-        if (ball == null || ball.HasBeenHit || ball.DismissalRecorded || wicketRecorded || matchManager == null) return;
+        if (ball == null || ball.HasBeenHit || ball.DismissalRecorded || matchManager == null) return;
 
-        wicketRecorded = true;
+        // The ball's own DismissalRecorded flag is the only guard needed: every
+        // delivery creates a new ball, so this trigger stays armed for the whole
+        // match instead of firing once and switching itself off.
         ball.MarkDismissal();
         matchManager.RecordWicketOnLegalDelivery();
-        if (disableAfterWicket) enabled = false;
     }
 
     public void ResetWicket()
     {
-        wicketRecorded = false;
         enabled = true;
     }
 }
