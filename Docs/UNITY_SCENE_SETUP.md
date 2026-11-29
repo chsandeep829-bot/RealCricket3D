@@ -2,10 +2,10 @@
 
 This guide assembles the scripts into a basic local test scene. It does not supply 3D art assets or a finished match scene.
 
-## 1. Create the project
+## 1. Open the project
 - Install Unity Hub and a supported Unity Editor with Android Build Support if Android is the target.
-- Create a **3D Core** project named `RealCricket3D`.
-- Copy the repository's `Assets/Scripts` directory into the Unity project's `Assets` directory.
+- Clone this repository, then add the folder in Unity Hub and open it with Unity **6000.6.4f1** with Android Build Support installed.
+- Only if you prefer a blank project: create a **3D Core** project named `RealCricket3D` and copy `Assets/Scripts`, `Assets/Editor` and `ProjectSettings` into it. The cloned repository is the supported path.
 - Open the project and wait for Unity to compile scripts. Resolve any compile errors before continuing.
 
 ## 2. Block out the cricket ground
