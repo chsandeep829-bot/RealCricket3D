@@ -15,11 +15,11 @@ Do not commit license files or passwords. Never paste them into issues, chat, so
 ## Start a build
 
 1. Open the repository's **Actions** tab.
-2. Select **Build RealCricket3D Android APK**.
+2. Select **Build RealCricket3D Signed Release APK**.
 3. Select **Run workflow** on the `main` branch.
-4. Open the completed run and download **RealCricket3D-Android-APK**.
+4. Open the completed run and download **RealCricket3D-release-apk**.
 
-The workflow targets Android API 35 and creates `Builds/Android/RealCricket3D.apk`. The APK is a development build, not a Play Store release.
+The workflow targets Android API 35 and creates `Builds/Android/RealCricket3D.apk`. The APK is signed with the keystore supplied through the `ANDROID_KEYSTORE_BASE64` secret, so it is a release build rather than a debug build. Google Play accepts an `.aab` upload, not an APK, so an AAB step is still needed before store submission.
 
 ## Troubleshooting
 
