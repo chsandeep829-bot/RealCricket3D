@@ -1,8 +1,8 @@
 # Prototype scene playtest
 
 ## Generate the greybox scene
-1. Create a Unity **3D Core** project using a supported Unity Editor.
-2. Copy this repository's `Assets/Scripts` folder and `Assets/Editor/PrototypeSceneBuilder.cs` into the new project's `Assets` folder.
+1. Clone this repository and open the folder in Unity Hub with a supported Unity Editor (6000.6.4f1).
+2. If you are using a blank project instead, copy `Assets/Scripts` and `Assets/Editor` into its `Assets` folder.
 3. If Unity prompts for TextMeshPro resources, import the TMP Essential Resources.
 4. Wait for script compilation to finish.
 5. In Unity, select **RealCricket3D → Build Prototype Scene** from the top menu.
