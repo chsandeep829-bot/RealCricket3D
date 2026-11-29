@@ -25,7 +25,7 @@ public class CricketBallDeliveryResolver : MonoBehaviour
         if (matchManager == null || matchManager.IsMatchCompleted ||
             matchManager.IsInningsCompleted) return;
 
-        CricketBall[] balls = FindObjectsOfType<CricketBall>();
+        CricketBall[] balls = FindObjectsByType<CricketBall>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         HashSet<CricketBall> active = new HashSet<CricketBall>(balls);
 
         List<CricketBall> stale = new List<CricketBall>();
@@ -41,7 +41,7 @@ public class CricketBallDeliveryResolver : MonoBehaviour
             float age = Time.time - ball.SpawnedAt;
             if (age < minimumFlightSeconds) continue;
 
-            if (ball.Body.velocity.sqrMagnitude <= settleSpeed * settleSpeed)
+            if (ball.Body.linearVelocity.sqrMagnitude <= settleSpeed * settleSpeed)
             {
                 if (!stationarySince.ContainsKey(ball))
                     stationarySince.Add(ball, Time.time);

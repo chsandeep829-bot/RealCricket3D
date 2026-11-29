@@ -11,12 +11,12 @@ public sealed class CricketHomeScreen : MonoBehaviour
     GameObject[] hud; GameObject setup,result,home; CricketMatchSetupController matchSetup;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    static void Bootstrap(){Canvas c=Object.FindObjectOfType<Canvas>();if(c==null||c.name!="GameHUD"||c.transform.Find(HomeName)!=null)return;c.gameObject.AddComponent<CricketHomeScreen>().Build(c);}
+    static void Bootstrap(){Canvas c=Object.FindFirstObjectByType<Canvas>();if(c==null||c.name!="GameHUD"||c.transform.Find(HomeName)!=null)return;c.gameObject.AddComponent<CricketHomeScreen>().Build(c);}
 
     void Build(Canvas canvas)
     {
         hud=new GameObject[canvas.transform.childCount];for(int i=0;i<hud.Length;i++){hud[i]=canvas.transform.GetChild(i).gameObject;hud[i].SetActive(false);}
-        setup=canvas.transform.Find(SetupName)?.gameObject;result=canvas.transform.Find(ResultName)?.gameObject;matchSetup=Object.FindObjectOfType<CricketMatchSetupController>();
+        setup=canvas.transform.Find(SetupName)?.gameObject;result=canvas.transform.Find(ResultName)?.gameObject;matchSetup=Object.FindFirstObjectByType<CricketMatchSetupController>();
         if(setup!=null)setup.SetActive(false);if(result!=null)result.SetActive(false);
         home=Panel(canvas.transform,HomeName,Navy,new Vector2(.5f,.5f),Vector2.one,Vector2.zero);home.transform.SetAsLastSibling();
         Panel(home.transform,"GoldTopLine",Gold,new Vector2(.5f,.995f),new Vector2(1,.01f),Vector2.zero);

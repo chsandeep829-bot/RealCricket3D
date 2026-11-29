@@ -15,6 +15,10 @@ public class CricketMatchProgressionBridge : MonoBehaviour
     private bool resultProcessed;
     private bool trophyAwarded;
 
+    /// <summary>
+    /// Sets the side the player controls. This must be the team the player picked,
+    /// not Team A: after a toss Team A is whichever side bats first.
+    /// </summary>
     public void SetPlayerTeamName(string teamName)
     {
         if (!string.IsNullOrWhiteSpace(teamName))
@@ -31,10 +35,6 @@ public class CricketMatchProgressionBridge : MonoBehaviour
     public void ProcessCompletedMatch()
     {
         if (matchManager == null) return;
-
-        // Keep the default player side aligned if the match setup changes Team A.
-        if (!matchManager.IsMatchCompleted && !string.IsNullOrWhiteSpace(matchManager.TeamAName))
-            playerTeamName = matchManager.TeamAName;
 
         if (!matchManager.IsMatchCompleted)
         {

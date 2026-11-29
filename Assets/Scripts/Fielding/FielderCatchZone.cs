@@ -28,7 +28,7 @@ public class FielderCatchZone : MonoBehaviour
 
         float height = ball.transform.position.y;
         if (height < minimumCatchHeight || height > maximumCatchHeight) return;
-        if (requireDescendingBall && ball.Body.velocity.y > 0.25f) return;
+        if (requireDescendingBall && ball.Body.linearVelocity.y > 0.25f) return;
 
         catchCompleted = true;
         ball.MarkDismissal();

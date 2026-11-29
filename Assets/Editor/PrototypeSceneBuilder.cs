@@ -71,6 +71,7 @@ public static class PrototypeSceneBuilder
         SetObjectReference(progression, "matchManager", match);
         SetObjectReference(progression, "careerSave", careerSave);
         SetObjectReference(progression, "tournament", tournament);
+        SetObjectReference(matchSetup, "progressionBridge", progression);
         CricketPostMatchMenuController postMatch =
             matchObject.AddComponent<CricketPostMatchMenuController>();
         SetObjectReference(postMatch, "matchManager", match);
