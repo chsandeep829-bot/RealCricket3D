@@ -24,3 +24,9 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Android signing and build output — never commit these
+*.keystore
+*.jks
+*.apk
+*.aab
