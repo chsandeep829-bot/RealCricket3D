@@ -22,7 +22,7 @@ public class FielderTeamController : MonoBehaviour
     private void Start()
     {
         if (discoverFieldersOnStart || fielders == null || fielders.Length == 0)
-            fielders = FindObjectsOfType<FielderAI>();
+            fielders = FindObjectsByType<FielderAI>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
     }
 
     private void Update()
@@ -32,7 +32,7 @@ public class FielderTeamController : MonoBehaviour
 
         assignedBalls.RemoveWhere(ball => ball == null);
 
-        CricketBall[] balls = FindObjectsOfType<CricketBall>();
+        CricketBall[] balls = FindObjectsByType<CricketBall>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         foreach (CricketBall ball in balls)
         {
             if (ball == null || assignedBalls.Contains(ball)) continue;
@@ -74,6 +74,6 @@ public class FielderTeamController : MonoBehaviour
 
     public void RefreshFielders()
     {
-        fielders = FindObjectsOfType<FielderAI>();
+        fielders = FindObjectsByType<FielderAI>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
     }
 }

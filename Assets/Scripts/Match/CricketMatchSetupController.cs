@@ -9,6 +9,7 @@ public class CricketMatchSetupController : MonoBehaviour
 {
     [SerializeField] private MatchManager matchManager;
     [SerializeField] private CricketTournamentManager tournamentManager;
+    [SerializeField] private CricketMatchProgressionBridge progressionBridge;
     [SerializeField] private string[] availableTeams = { "INDIA", "AUSTRALIA", "ENGLAND", "SOUTH AFRICA", "NEW ZEALAND", "PAKISTAN" };
     [SerializeField] private int firstTeamIndex;
     [SerializeField] private int secondTeamIndex = 1;
@@ -101,6 +102,8 @@ public class CricketMatchSetupController : MonoBehaviour
         string teamB = tournamentManager.GetCurrentTeamB();
         matchManager.ConfigureFormat(CricketMatchFormat.T20);
         matchManager.SetTeamNames(teamA, teamB);
+        // The player's side in the cup is the first bracket team.
+        if (progressionBridge != null) progressionBridge.SetPlayerTeamName(availableTeams[0]);
         matchManager.StartMatch();
         if (setupStatus != null) setupStatus.text = "TOURNAMENT STARTED: " + teamA + " vs " + teamB;
     }
@@ -127,6 +130,9 @@ public class CricketMatchSetupController : MonoBehaviour
 
         matchManager.ConfigureFormat(selectedFormat);
         matchManager.SetTeamNames(teamA, teamB);
+        // The player always controls the team the user picked on the setup menu,
+        // whichever side the toss sends in first.
+        if (progressionBridge != null) progressionBridge.SetPlayerTeamName(TeamName(firstTeamIndex));
         matchManager.StartMatch();
         if (setupStatus != null) setupStatus.text = teamA + " batting first — " + selectedFormat;
     }

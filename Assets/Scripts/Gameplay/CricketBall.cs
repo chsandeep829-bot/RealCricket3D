@@ -42,7 +42,7 @@ public class CricketBall : MonoBehaviour
         dismissalRecorded = false;
         deliveryResolved = false;
         body.isKinematic = false;
-        body.velocity = velocity;
+        body.linearVelocity = velocity;
     }
 
     public void Hit(Vector3 velocity)
@@ -51,19 +51,19 @@ public class CricketBall : MonoBehaviour
         dismissalRecorded = false;
         deliveryResolved = false;
         body.isKinematic = false;
-        body.velocity = velocity;
+        body.linearVelocity = velocity;
     }
 
     public void ApplyFieldingThrow(Vector3 velocity)
     {
         if (body == null || !hasBeenHit || dismissalRecorded || deliveryResolved) return;
         body.isKinematic = false;
-        body.velocity = velocity;
+        body.linearVelocity = velocity;
     }
 
     public void ResetBall(Vector3 position, Quaternion rotation)
     {
-        body.velocity = Vector3.zero;
+        body.linearVelocity = Vector3.zero;
         body.angularVelocity = Vector3.zero;
         body.isKinematic = true;
         transform.SetPositionAndRotation(position, rotation);
