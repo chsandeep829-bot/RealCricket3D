@@ -14,7 +14,6 @@ public sealed class CricketBallAerodynamics : MonoBehaviour
     [SerializeField, Min(0f)] private float maxMagnusAcceleration = 5.5f;
     [SerializeField, Min(0f)] private float minimumSpeed = 2f;
     [SerializeField, Min(0f)] private float maximumSpeed = 65f;
-    [SerializeField] private bool applyOnlyAboveMinimumSpeed = true;
 
     private Rigidbody body;
 
@@ -29,12 +28,13 @@ public sealed class CricketBallAerodynamics : MonoBehaviour
 
         Vector3 velocity = body.linearVelocity;
         float speed = velocity.magnitude;
-        if (speed < minimumSpeed || speed > maximumSpeed) return;
+        if (speed < minimumSpeed) return;
+        float forceSpeed = Mathf.Min(speed, maximumSpeed);
 
         // Quadratic drag is intentionally small; Unity gravity and collision response
         // remain authoritative for bounce, roll and ground contact.
         if (quadraticDrag > 0f)
-            body.AddForce(-velocity * (speed * quadraticDrag), ForceMode.Acceleration);
+            body.AddForce(-velocity.normalized * (forceSpeed * forceSpeed * quadraticDrag), ForceMode.Acceleration);
 
         // Magnus force: spin axis crossed with travel direction. This gives swing/spin
         // profiles visible lateral movement while keeping the effect bounded for mobile.
