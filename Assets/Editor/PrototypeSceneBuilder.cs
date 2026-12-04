@@ -327,6 +327,8 @@ public static class PrototypeSceneBuilder
 
         CricketBall cricketBall = ball.AddComponent<CricketBall>();
         SetObjectReference(cricketBall, "body", body);
+        // Give every generated delivery and struck ball bounded drag and spin drift.
+        ball.AddComponent<CricketBallAerodynamics>();
         PrefabUtility.SaveAsPrefabAsset(ball, BallPrefabPath);
         Object.DestroyImmediate(ball);
         return AssetDatabase.LoadAssetAtPath<CricketBall>(BallPrefabPath);
