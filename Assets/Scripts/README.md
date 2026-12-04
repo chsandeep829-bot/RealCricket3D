@@ -18,7 +18,7 @@ This folder contains the Unity gameplay foundation for RealCricket3D.
 - `Gameplay/RunningBetweenWicketsController.cs`: queues one/two-run requests and animates batters between crease markers.
 - `Gameplay/CricketPlayerAnimator.cs`: sends movement and action parameters/triggers to an assigned Animator Controller; actual animation clips and controller must be supplied separately.
 - `Gameplay/CricketMatchPauseController.cs`: pauses and resumes match time.
-- Fielding scripts provide basic fielder chase, catch, throw, run-out and stumping prototypes.
+- Fielding scripts provide basic fielder chase, catch, throw, run-out and stumping prototypes. `FielderAI` now keeps root height stable during planar pursuit and optionally drives the player's `Speed` animator parameter while chasing.
 - `Bowling/BowlingController.cs`: creates and releases a basic delivery.
 - `Batting/ShotSelectionController.cs`: separate shot selection and swipe aiming.
 - `Match/MatchManager.cs`: T20, ODI and simplified four-innings Test match flow, score tracking, innings transitions, chase targets and results.
