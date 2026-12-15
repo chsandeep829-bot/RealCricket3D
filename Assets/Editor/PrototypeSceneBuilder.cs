@@ -367,11 +367,20 @@ public static class PrototypeSceneBuilder
 
     private static void CreateCrowdCluster(string name, Vector3 position, Material material)
     {
-        GameObject crowd = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        GameObject crowd = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         crowd.name = name;
         crowd.transform.position = position;
-        crowd.transform.localScale = new Vector3(0.42f, 0.32f, 0.24f);
+        crowd.transform.localScale = new Vector3(0.24f, 0.28f, 0.18f);
         crowd.GetComponent<Renderer>().sharedMaterial = material;
+        Object.DestroyImmediate(crowd.GetComponent<Collider>());
+
+        GameObject head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        head.name = name + "_Head";
+        head.transform.position = position + new Vector3(0f, 0.24f, 0f);
+        head.transform.localScale = new Vector3(0.17f, 0.17f, 0.17f);
+        head.GetComponent<Renderer>().sharedMaterial =
+            MakeMaterial(name + "_Skin", new Color(0.62f, 0.42f, 0.29f));
+        Object.DestroyImmediate(head.GetComponent<Collider>());
     }
 
     private static void CreateFloodlight(string name, Vector3 position)
@@ -454,6 +463,30 @@ public static class PrototypeSceneBuilder
             new Vector3(0.16f, 0.075f, 0.15f), new Vector3(0.22f, 0.13f, 0.38f), shoes);
         CreatePlayerPart(player.transform, PrimitiveType.Cube, "ChestStripe",
             new Vector3(0f, 1.28f, 0.268f), new Vector3(0.055f, 0.55f, 0.018f), trim);
+
+        Material helmetGrill = MakeMaterial(name + "_HelmetGrill", new Color(0.68f, 0.73f, 0.78f));
+        CreateLimb(player.transform, "HelmetGrillLeft", new Vector3(-0.15f, 1.83f, 0.19f),
+            new Vector3(-0.10f, 1.55f, 0.25f), 0.022f, helmetGrill);
+        CreateLimb(player.transform, "HelmetGrillRight", new Vector3(0.15f, 1.83f, 0.19f),
+            new Vector3(0.10f, 1.55f, 0.25f), 0.022f, helmetGrill);
+        CreateLimb(player.transform, "HelmetGrillCrossbar", new Vector3(-0.11f, 1.68f, 0.25f),
+            new Vector3(0.11f, 1.68f, 0.25f), 0.018f, helmetGrill);
+        CreatePlayerPart(player.transform, PrimitiveType.Cube, "LeftGloveCuff",
+            new Vector3(-0.32f, 0.99f, 0.17f), new Vector3(0.16f, 0.08f, 0.12f), trim);
+        CreatePlayerPart(player.transform, PrimitiveType.Cube, "RightGloveCuff",
+            new Vector3(0.31f, 0.99f, 0.17f), new Vector3(0.16f, 0.08f, 0.12f), trim);
+
+        TextMesh jerseyNumber = new GameObject("JerseyNumber").AddComponent<TextMesh>();
+        jerseyNumber.transform.SetParent(player.transform, false);
+        jerseyNumber.transform.localPosition = new Vector3(0f, 1.20f, 0.285f);
+        jerseyNumber.transform.localRotation = Quaternion.identity;
+        jerseyNumber.characterSize = 0.075f;
+        jerseyNumber.fontSize = 42;
+        jerseyNumber.anchor = TextAnchor.MiddleCenter;
+        jerseyNumber.alignment = TextAlignment.Center;
+        jerseyNumber.color = new Color(1f, 0.82f, 0.28f);
+        jerseyNumber.text = name == "Bowler" ? "07" : "18";
+
         player.AddComponent<CricketProceduralPlayerAnimation>();
         return player;
     }
@@ -515,7 +548,19 @@ public static class PrototypeSceneBuilder
         GameObject ball = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         ball.name = "CricketBall";
         ball.transform.localScale = Vector3.one * 0.14f;
-        ball.GetComponent<Renderer>().sharedMaterial = MakeMaterial("BallMaterial", new Color(0.55f, 0.04f, 0.04f));
+        ball.GetComponent<Renderer>().sharedMaterial = MakeMaterial("BallMaterial", new Color(0.55f, 0.035f, 0.045f));
+        Material seam = MakeMaterial("BallSeamMaterial", new Color(0.94f, 0.87f, 0.72f));
+        for (int i = 0; i < 2; i++)
+        {
+            GameObject seamLine = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            seamLine.name = "BallSeam";
+            seamLine.transform.SetParent(ball.transform, false);
+            seamLine.transform.localPosition = new Vector3(i == 0 ? -0.025f : 0.025f, 0f, 0f);
+            seamLine.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            seamLine.transform.localScale = new Vector3(0.004f, 0.071f, 0.004f);
+            seamLine.GetComponent<Renderer>().sharedMaterial = seam;
+            Object.DestroyImmediate(seamLine.GetComponent<Collider>());
+        }
 
         Rigidbody body = ball.AddComponent<Rigidbody>();
         body.mass = 0.16f;
@@ -880,8 +925,12 @@ public static class PrototypeSceneBuilder
         GameObject lightObject = new GameObject("Directional Light");
         Light light = lightObject.AddComponent<Light>();
         light.type = LightType.Directional;
-        light.intensity = 1.15f;
+        light.intensity = 1.25f;
+        light.color = new Color(1f, 0.96f, 0.88f);
+        light.shadows = LightShadows.Soft;
         lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+        RenderSettings.ambientLight = new Color(0.34f, 0.39f, 0.48f);
+        RenderSettings.ambientIntensity = 0.85f;
     }
 
     private static Material MakeMaterial(string name, Color color)
