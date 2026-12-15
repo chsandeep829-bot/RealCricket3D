@@ -5,6 +5,7 @@ public class BowlingController : MonoBehaviour
     [Header("Delivery")]
     [SerializeField] private CricketBall ballPrefab;
     [SerializeField] private Transform releasePoint;
+    [SerializeField] private CricketProceduralPlayerAnimation playerAnimation;
     [SerializeField, Min(1f)] private float deliverySpeed = 25f;
     [SerializeField] private Vector3 deliveryDirection = Vector3.forward;
 
@@ -23,6 +24,7 @@ public class BowlingController : MonoBehaviour
             return;
         }
 
+        if (playerAnimation != null) playerAnimation.PlayBowlingAction();
         CricketBall ball = Instantiate(ballPrefab, releasePoint.position, releasePoint.rotation);
         Vector3 direction = releasePoint.TransformDirection(deliveryDirection.normalized);
         ball.Bowl(direction * deliverySpeed);
