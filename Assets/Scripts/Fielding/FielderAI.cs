@@ -12,10 +12,10 @@ public class FielderAI : MonoBehaviour
     [Header("Events")]
     [SerializeField] private UnityEvent onBallCollected;
 
-    private CricketBall targetBall;
+    private CricketProceduralPlayerAnimation proceduralAnimation;\n    private CricketBall targetBall;
     private bool collected;
 
-    public bool IsBusy => targetBall != null && !collected;
+    public bool IsBusy => targetBall != null && !collected;\n\n    private void Awake()\n    {\n        proceduralAnimation = GetComponent<CricketProceduralPlayerAnimation>();\n    }
 
     public void Chase(CricketBall ball)
     {
@@ -31,7 +31,7 @@ public class FielderAI : MonoBehaviour
 
     private void Update()
     {
-        if (targetBall == null || collected) return;
+        if (targetBall == null || collected)\n        {\n            if (proceduralAnimation != null) proceduralAnimation.SetRunning(false);\n            return;\n        }
 
         Vector3 target = targetBall.transform.position;
         target.y = groundHeight;
