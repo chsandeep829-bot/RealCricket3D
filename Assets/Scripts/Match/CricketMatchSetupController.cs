@@ -10,6 +10,7 @@ public class CricketMatchSetupController : MonoBehaviour
     [SerializeField] private MatchManager matchManager;
     [SerializeField] private CricketTournamentManager tournamentManager;
     [SerializeField] private CricketMatchProgressionBridge progressionBridge;
+    [SerializeField] private CricketMatchCameraDirector cameraDirector;
     [SerializeField] private string[] availableTeams = { "INDIA", "AUSTRALIA", "ENGLAND", "SOUTH AFRICA", "NEW ZEALAND", "PAKISTAN" };
     [SerializeField] private int firstTeamIndex;
     [SerializeField] private int secondTeamIndex = 1;
@@ -105,6 +106,7 @@ public class CricketMatchSetupController : MonoBehaviour
         // The player's side in the cup is the first bracket team.
         if (progressionBridge != null) progressionBridge.SetPlayerTeamName(availableTeams[0]);
         matchManager.StartMatch();
+        if (cameraDirector != null) cameraDirector.ActivateGameplayCamera();
         if (setupStatus != null) setupStatus.text = "TOURNAMENT STARTED: " + teamA + " vs " + teamB;
     }
 
@@ -134,6 +136,7 @@ public class CricketMatchSetupController : MonoBehaviour
         // whichever side the toss sends in first.
         if (progressionBridge != null) progressionBridge.SetPlayerTeamName(TeamName(firstTeamIndex));
         matchManager.StartMatch();
+        if (cameraDirector != null) cameraDirector.ActivateGameplayCamera();
         if (setupStatus != null) setupStatus.text = teamA + " batting first — " + selectedFormat;
     }
 
