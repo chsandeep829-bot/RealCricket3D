@@ -36,7 +36,8 @@ public sealed class CricketHomeScreen : MonoBehaviour
         UnityAction[] modeActions={QuickMatch,Tournament,League,Career,TestMatch,MultiplayerUnavailable};\n        for(int i=0;i<6;i++)Card(home.transform,titles[i],subs[i],new Vector2(xx[i%3],yy[i/3]),colors[i],MakeTile(i),modeActions[i]);
         GameObject hero=Panel(home.transform,"SeasonFeature",new Color(.025f,.09f,.18f,1),new Vector2(.81f,.49f),new Vector2(.30f,.55f),Vector2.zero);
         Panel(hero.transform,"GoldRule",Gold,new Vector2(.5f,.985f),new Vector2(1,.012f),Vector2.zero);
-        Image batter=Picture(hero.transform,"OriginalBatterArt",new Vector2(.5f,.65f),new Vector2(350,380),MakeBatter());batter.preserveAspect=true;
+        Label(hero.transform,"3D CRICKET MATCH",new Vector2(.5f,.68f),new Vector2(420,92),31,Cyan,TextAnchor.MiddleCenter);
+        Label(hero.transform,"REAL-TIME BALL PHYSICS\\nBATTING  •  BOWLING  •  FIELDING",new Vector2(.5f,.52f),new Vector2(440,100),19,Color.white,TextAnchor.MiddleCenter);
         Label(hero.transform,"SEASON 01",new Vector2(.5f,.29f),new Vector2(400,42),24,Gold,TextAnchor.MiddleCenter);
         Label(hero.transform,"CHAMPIONS CUP",new Vector2(.5f,.22f),new Vector2(450,60),34,Color.white,TextAnchor.MiddleCenter);
         Label(hero.transform,"YOUR NEXT CRICKET STORY STARTS HERE",new Vector2(.5f,.15f),new Vector2(470,38),16,Color.white,TextAnchor.MiddleCenter);
@@ -48,8 +49,23 @@ public sealed class CricketHomeScreen : MonoBehaviour
         Label(home.transform,"MEGHA BHAI GUILD GLORY  •  CRICKET BEYOND LIMITS",new Vector2(.5f,.018f),new Vector2(900,26),15,new Color(.6f,.72f,.82f),TextAnchor.MiddleCenter);
     }
 
-    void Play(){home.SetActive(false);Reveal();if(setup!=null)setup.SetActive(true);else if(matchSetup!=null)matchSetup.StartConfiguredMatch();}
-    void Tournament(){home.SetActive(false);Reveal();if(matchSetup!=null)matchSetup.CreateFourTeamTournamentAndStart();else Play();}
+    void QuickMatch(){if(matchSetup!=null)matchSetup.SelectT20();OpenSetup();}
+    void Career(){if(matchSetup!=null)matchSetup.SelectT20();OpenSetup();}
+    void TestMatch(){if(matchSetup!=null)matchSetup.SelectTest();OpenSetup();}
+    void League(){Tournament();}
+    void Play(){QuickMatch();}
+    void OpenSetup(){home.SetActive(false);Reveal();if(setup!=null)setup.SetActive(true);else if(matchSetup!=null)matchSetup.StartConfiguredMatch();}
+    void Tournament(){home.SetActive(false);Reveal();if(matchSetup!=null)matchSetup.CreateFourTeamTournamentAndStart();else OpenSetup();}
+    void MultiplayerUnavailable(){ShowNotice("ONLINE MULTIPLAYER IS NOT READY. This version supports offline matches only. Choose Quick Match or Tournaments to play.");}
+    void ShowStatistics(){MatchManager manager=Object.FindFirstObjectByType<MatchManager>();if(manager==null){ShowNotice("No match statistics yet. Play a match first.");return;}ShowNotice("CURRENT INNINGS\\n"+manager.BattingTeamName+"\\n"+manager.Runs+"/"+manager.Wickets+"  •  "+manager.Overs+"."+manager.BallsInOver+" overs");}
+    void ShowNotice(string message)
+    {
+        Transform old=home.transform.Find("GameNotice");if(old!=null)Destroy(old.gameObject);
+        GameObject panel=Panel(home.transform,"GameNotice",new Color(.015f,.045f,.09f,.98f),new Vector2(.5f,.5f),new Vector2(.58f,.34f),Vector2.zero);
+        panel.transform.SetAsLastSibling();
+        Label(panel.transform,message,new Vector2(.5f,.60f),new Vector2(760,150),25,Color.white,TextAnchor.MiddleCenter);
+        ActionButton(panel.transform,"CLOSE",new Vector2(.5f,.20f),new Vector2(210,58),Gold,()=>Destroy(panel));
+    }
     void Reveal(){foreach(GameObject g in hud)if(g!=null&&g!=setup&&g!=result)g.SetActive(true);if(result!=null)result.SetActive(false);}
 
     static GameObject Panel(Transform p,string name,Color color,Vector2 a,Vector2 span,Vector2 size)
