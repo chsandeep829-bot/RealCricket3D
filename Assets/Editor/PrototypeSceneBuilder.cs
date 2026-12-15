@@ -112,6 +112,7 @@ public static class PrototypeSceneBuilder
             matchObject.AddComponent<CricketBallDeliveryResolver>();
         SetObjectReference(deliveryResolver, "matchManager", match);
         matchObject.AddComponent<CricketGraphicsSettings>();
+        matchObject.AddComponent<CricketMatchAudioDirector>();
 
         CreateBoundary(match);
         CreateWicketTrigger(match);
