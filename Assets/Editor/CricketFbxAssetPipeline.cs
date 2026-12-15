@@ -32,7 +32,8 @@ public static class CricketFbxAssetPipeline
             if (modelImporter == null) { skipped++; continue; }
             modelImporter.animationType = ModelImporterAnimationType.Human;
             modelImporter.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-            modelImporter.importAnimation = true; modelImporter.importMaterials = true;
+            modelImporter.importAnimation = true;
+            modelImporter.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             modelImporter.importCameras = false; modelImporter.importLights = false;
             modelImporter.optimizeGameObjects = false; modelImporter.globalScale = 1f;
             AssetDatabase.WriteImportSettingsIfDirty(path);
