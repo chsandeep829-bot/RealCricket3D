@@ -33,7 +33,8 @@ public sealed class CricketHomeScreen : MonoBehaviour
         string[] subs={"Play a T20 match","Four-team cup","League cup mode","Save career progress","Five-day format","Online play unavailable"};
         Color[] colors={new Color(.78f,.15f,.12f,1),Gold,new Color(.55f,.18f,.8f,1),new Color(.05f,.5f,.42f,1),new Color(.12f,.34f,.7f,1),Cyan};
         float[] xx={.145f,.345f,.545f}, yy={.575f,.345f};
-        UnityAction[] modeActions={QuickMatch,Tournament,League,Career,TestMatch,MultiplayerUnavailable};\n        for(int i=0;i<6;i++)Card(home.transform,titles[i],subs[i],new Vector2(xx[i%3],yy[i/3]),colors[i],MakeTile(i),modeActions[i]);
+        UnityAction[] modeActions={QuickMatch,Tournament,League,Career,TestMatch,MultiplayerUnavailable};
+        for(int i=0;i<6;i++)Card(home.transform,titles[i],subs[i],new Vector2(xx[i%3],yy[i/3]),colors[i],MakeTile(i),modeActions[i]);
         GameObject hero=Panel(home.transform,"SeasonFeature",new Color(.025f,.09f,.18f,1),new Vector2(.81f,.49f),new Vector2(.30f,.55f),Vector2.zero);
         Panel(hero.transform,"GoldRule",Gold,new Vector2(.5f,.985f),new Vector2(1,.012f),Vector2.zero);
         Label(hero.transform,"3D CRICKET MATCH",new Vector2(.5f,.68f),new Vector2(420,92),31,Cyan,TextAnchor.MiddleCenter);
