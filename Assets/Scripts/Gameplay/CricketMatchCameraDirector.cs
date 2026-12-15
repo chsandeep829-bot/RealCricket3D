@@ -35,13 +35,16 @@ public sealed class CricketMatchCameraDirector : MonoBehaviour
                 break;
             }
         }
-        SetTarget(liveHitBall != null ? liveHitBall.transform : batterTarget);
+        bool followingShot = liveHitBall != null;
+        cameraFollow.SetBroadcastShotMode(followingShot);
+        SetTarget(followingShot ? liveHitBall.transform : batterTarget);
     }
 
     public void ActivateGameplayCamera()
     {
         gameplayCameraActive = true;
         if (cameraFollow != null) cameraFollow.enabled = true;
+        cameraFollow.SetBroadcastShotMode(false);
         SetTarget(batterTarget);
     }
 
