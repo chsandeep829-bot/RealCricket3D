@@ -8,7 +8,7 @@ An original Unity 6.6 cricket simulation project for Android, developed by Sande
 - Primary target: Android (ARM64)
 - UI dependency: Unity UI (uGUI)
 - Open the repository folder in Unity Hub and allow the Editor to finish importing and compiling.
-- Use **RealCricket3D → Build Prototype Scene** to regenerate the current greybox gameplay scene. This replaces the generated scene, so back up manual scene edits first.
+- Use **RealCricket3D → Build Prototype Scene** to generate the 3D prototype match scene with articulated low-poly players and a procedural stadium. This replaces the generated scene, so back up manual scene edits first.
 
 ## Project status
 
