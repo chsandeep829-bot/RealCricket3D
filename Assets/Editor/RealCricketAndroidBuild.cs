@@ -14,7 +14,8 @@ public static class RealCricketAndroidBuild
             BuildTargetGroup.Android,
             BuildTarget.Android);
 
-        PrototypeSceneBuilder.BuildPrototypeSceneForBuild();\n        CricketGameBranding.ApplyAndroidBranding();
+        PrototypeSceneBuilder.BuildPrototypeSceneForBuild();
+        CricketGameBranding.ApplyAndroidBranding();
 
         const string outputDirectory = "Builds/Android";
         const string outputPath = outputDirectory + "/RealCricket3D.apk";
