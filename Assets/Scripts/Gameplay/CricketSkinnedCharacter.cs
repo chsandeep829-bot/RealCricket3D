@@ -28,7 +28,7 @@ public sealed class CricketSkinnedCharacter : MonoBehaviour
         {
             Renderer[] oldParts = GetComponentsInChildren<Renderer>(true);
             foreach (Renderer part in oldParts)
-                if (part.transform != transform) part.enabled = false;
+                if (part.transform != transform && part.transform.name != "Bat" && part.transform.name != "JerseyNumber") part.enabled = false;
         }
         BuildMaterials();
         BuildSkeleton();
@@ -96,7 +96,11 @@ public sealed class CricketSkinnedCharacter : MonoBehaviour
         AddCapsule("LeftShinMesh", new Vector3(-0.15f, 0.43f, 0.015f), new Vector3(-0.16f, 0.13f, 0.07f), 0.13f, 2, leftShin);
         AddCapsule("RightShinMesh", new Vector3(0.15f, 0.43f, 0.015f), new Vector3(0.16f, 0.13f, 0.07f), 0.13f, 2, rightShin);
         AddPart(PrimitiveType.Cube, "ChestTrim", new Vector3(0f, 1.28f, 0.268f),
-            new Vector3(0.055f, 0.48f, 0.018f), Quaternion.identity, 3, spine);
+            new Vector3(0.055f, 0.48f, 0.018f), Quaternion.identity, 0, spine);
+        AddPart(PrimitiveType.Cube, "LeftShoeMesh", new Vector3(-0.16f, 0.075f, 0.15f),
+            new Vector3(0.22f, 0.13f, 0.38f), Quaternion.identity, 3, leftShin);
+        AddPart(PrimitiveType.Cube, "RightShoeMesh", new Vector3(0.16f, 0.075f, 0.15f),
+            new Vector3(0.22f, 0.13f, 0.38f), Quaternion.identity, 3, rightShin);
         AddPart(PrimitiveType.Sphere, "LeftGlove", new Vector3(-0.32f, 0.89f, 0.2f),
             new Vector3(0.14f, 0.12f, 0.13f), Quaternion.identity, 2, leftForearm);
         AddPart(PrimitiveType.Sphere, "RightGlove", new Vector3(0.31f, 0.89f, 0.2f),
