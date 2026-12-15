@@ -15,8 +15,8 @@ PlayerSettings:
   defaultScreenHeightWeb: 600
   m_SplashScreenBackgroundColor: {r: 0.025, g: 0.055, b: 0.10, a: 1}
   companyName: Sandeep Studio
-  productName: REAL CRICKET 3D
-  bundleVersion: 0.1.0
+  productName: Sandeep Cricket 3D
+  bundleVersion: 1.0.0
   applicationIdentifier:
     Android: com.sandeep.realcricket3d
   AndroidBundleVersionCode: 1
