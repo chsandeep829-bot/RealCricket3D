@@ -127,6 +127,7 @@ public static class PrototypeSceneBuilder
         CricketMatchCameraDirector cameraDirector = cameraObject.AddComponent<CricketMatchCameraDirector>();
         SetObjectReference(cameraDirector, "cameraFollow", follow);
         SetObjectReference(cameraDirector, "batterTarget", batter.transform);
+        SetObjectReference(matchSetup, "cameraDirector", cameraDirector);
 
         CreateLighting();
         RunningBetweenWicketsController running = matchObject.AddComponent<RunningBetweenWicketsController>();
