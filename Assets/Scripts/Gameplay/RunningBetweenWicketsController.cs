@@ -16,9 +16,17 @@ public class RunningBetweenWicketsController : MonoBehaviour
     [SerializeField, Min(1)] private int maxQueuedRuns = 3;
     [SerializeField] private UnityEvent onRunCompleted;
 
+    private CricketProceduralPlayerAnimation strikerAnimation;
+    private CricketProceduralPlayerAnimation nonStrikerAnimation;
     private int queuedRuns;
     private bool isRunning;
     private bool stopAfterCurrentRun;
+
+    private void Awake()
+    {
+        if (strikerBatter != null) strikerAnimation = strikerBatter.GetComponent<CricketProceduralPlayerAnimation>();
+        if (nonStrikerBatter != null) nonStrikerAnimation = nonStrikerBatter.GetComponent<CricketProceduralPlayerAnimation>();
+    }
 
     public bool IsRunning => isRunning;
     public int QueuedRuns => queuedRuns;
@@ -60,6 +68,8 @@ public class RunningBetweenWicketsController : MonoBehaviour
     private IEnumerator RunRoutine()
     {
         isRunning = true;
+        if (strikerAnimation != null) strikerAnimation.SetRunning(true);
+        if (nonStrikerAnimation != null) nonStrikerAnimation.SetRunning(true);
 
         while (queuedRuns > 0 && !stopAfterCurrentRun &&
                !matchManager.IsInningsCompleted && !matchManager.IsMatchCompleted)
@@ -96,6 +106,8 @@ public class RunningBetweenWicketsController : MonoBehaviour
         }
 
         isRunning = false;
+        if (strikerAnimation != null) strikerAnimation.SetRunning(false);
+        if (nonStrikerAnimation != null) nonStrikerAnimation.SetRunning(false);
         stopAfterCurrentRun = false;
     }
 }
