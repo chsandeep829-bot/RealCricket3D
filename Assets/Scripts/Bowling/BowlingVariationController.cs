@@ -16,6 +16,7 @@ public class BowlingVariationController : MonoBehaviour
     [Header("References")]
     [SerializeField] private CricketBall ballPrefab;
     [SerializeField] private Transform releasePoint;
+    [SerializeField] private CricketProceduralPlayerAnimation playerAnimation;
     [SerializeField] private DeliveryProfile[] profiles;
 
     [Header("Bowling controls")]
@@ -42,6 +43,7 @@ public class BowlingVariationController : MonoBehaviour
             return;
         }
 
+        if (playerAnimation != null) playerAnimation.PlayBowlingAction();
         CricketBall ball = Instantiate(ballPrefab, releasePoint.position, releasePoint.rotation);
         float variation = profile.variationAmount > 0f
             ? Random.Range(-profile.variationAmount, profile.variationAmount) : 0f;
