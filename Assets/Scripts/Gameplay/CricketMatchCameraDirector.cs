@@ -8,12 +8,16 @@ public sealed class CricketMatchCameraDirector : MonoBehaviour
     [SerializeField, Min(0.03f)] private float scanInterval = 0.08f;
 
     private float nextScan;
-    private Transform currentTarget;\n    private bool gameplayCameraActive;
+    private Transform currentTarget;
+    private bool gameplayCameraActive;
 
     private void Start()
     {
         if (cameraFollow == null) cameraFollow = GetComponent<CricketCameraFollow>();
-        if (cameraFollow == null) cameraFollow = GetComponent<CricketCameraFollow>();\n        gameplayCameraActive = false;\n        if (cameraFollow != null) cameraFollow.enabled = false;\n        transform.position = new Vector3(0f, 24f, -34f);\n        transform.rotation = Quaternion.LookRotation(new Vector3(0f, 1.2f, 0f) - transform.position, Vector3.up);
+        gameplayCameraActive = false;
+        if (cameraFollow != null) cameraFollow.enabled = false;
+        transform.position = new Vector3(0f, 24f, -34f);
+        transform.rotation = Quaternion.LookRotation(new Vector3(0f, 1.2f, 0f) - transform.position, Vector3.up);
     }
 
     private void Update()
@@ -34,7 +38,14 @@ public sealed class CricketMatchCameraDirector : MonoBehaviour
         SetTarget(liveHitBall != null ? liveHitBall.transform : batterTarget);
     }
 
-    public void ActivateGameplayCamera()\n    {\n        gameplayCameraActive = true;\n        if (cameraFollow != null) cameraFollow.enabled = true;\n        SetTarget(batterTarget);\n    }\n\n    private void SetTarget(Transform desired)
+    public void ActivateGameplayCamera()
+    {
+        gameplayCameraActive = true;
+        if (cameraFollow != null) cameraFollow.enabled = true;
+        SetTarget(batterTarget);
+    }
+
+    private void SetTarget(Transform desired)
     {
         if (desired == null || desired == currentTarget || cameraFollow == null) return;
         currentTarget = desired;
