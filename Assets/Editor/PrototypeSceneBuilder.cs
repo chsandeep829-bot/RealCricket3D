@@ -693,6 +693,7 @@ public static class PrototypeSceneBuilder
             new Vector2(0.94f, 0.93f), pauseController.TogglePause);
         CreateMatchSetupMenu(canvas.transform, matchSetup);
         CreatePostMatchMenu(canvas.transform, postMatch);
+        CreatePauseMenu(canvas.transform, pauseController);
 
         // Do not leave gameplay controls visible behind the initial setup overlay.
         // The setup action explicitly reveals the HUD after a match is started.
@@ -704,6 +705,30 @@ public static class PrototypeSceneBuilder
         }
     }
 
+
+    private static void CreatePauseMenu(Transform canvas, CricketMatchPauseController pauseController)
+    {
+        GameObject panel = new GameObject("PauseMenuPanel",
+            typeof(RectTransform), typeof(Image));
+        panel.transform.SetParent(canvas, false);
+
+        RectTransform rect = panel.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        Image background = panel.GetComponent<Image>();
+        background.color = new Color(0.005f, 0.012f, 0.025f, 0.88f);
+
+        CreateMenuText(panel.transform, "MATCH PAUSED",
+            new Vector2(0.5f, 0.62f), new Vector2(720f, 110f), 52);
+        CreateButton(panel.transform, "RESUME MATCH",
+            new Vector2(0.5f, 0.43f), pauseController.Resume);
+
+        SetObjectReference(pauseController, "pausePanel", panel);
+        panel.SetActive(false);
+    }
 
     private static void CreateMatchSetupMenu(Transform canvas, CricketMatchSetupController setup)
     {
