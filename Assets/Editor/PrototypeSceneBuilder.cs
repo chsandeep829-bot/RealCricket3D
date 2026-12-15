@@ -291,6 +291,8 @@ public static class PrototypeSceneBuilder
         scoreText.anchor = TextAnchor.MiddleCenter;
         scoreText.alignment = TextAlignment.Center;
         scoreText.color = Color.white;
+        CricketVenueScoreboard liveScoreboard = scoreTextObject.AddComponent<CricketVenueScoreboard>();
+        SetObjectReference(liveScoreboard, "matchManager", Object.FindObjectOfType<MatchManager>());
 
         // Glass-fronted pavilion and team dugouts add recognizable cricket-ground landmarks.
         CreateVenueBox("PavilionBase", new Vector3(0f, 2.1f, 30.8f), new Vector3(18f, 4.2f, 3.5f), concrete);
