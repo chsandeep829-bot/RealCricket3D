@@ -282,12 +282,14 @@ public static class PrototypeSceneBuilder
             panel.transform.position = p;
             panel.transform.rotation = Quaternion.Euler(0f, -angle * Mathf.Rad2Deg, 0f);
             panel.transform.localScale = new Vector3(1.52f, 0.48f, 0.16f);
-            panel.GetComponent<Renderer>().sharedMaterial = led;\n            Object.DestroyImmediate(panel.GetComponent<Collider>());
+            panel.GetComponent<Renderer>().sharedMaterial = led;
+            Object.DestroyImmediate(panel.GetComponent<Collider>());
             GameObject ropeSegment = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             ropeSegment.name = "BoundaryRope_" + i;
             ropeSegment.transform.position = new Vector3(p.x, 0.13f, p.z);
             ropeSegment.transform.localScale = Vector3.one * 0.13f;
-            ropeSegment.GetComponent<Renderer>().sharedMaterial = rope;\n            Object.DestroyImmediate(ropeSegment.GetComponent<Collider>());
+            ropeSegment.GetComponent<Renderer>().sharedMaterial = rope;
+            Object.DestroyImmediate(ropeSegment.GetComponent<Collider>());
         }
 
         CreateVenueBox("NorthSightScreen", new Vector3(0f, 3.2f, 17.2f), new Vector3(12f, 5.8f, 0.55f), screen);
