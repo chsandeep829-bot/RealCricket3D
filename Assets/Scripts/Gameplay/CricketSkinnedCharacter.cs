@@ -52,7 +52,9 @@ public sealed class CricketSkinnedCharacter : MonoBehaviour
         GameObject boneObject = new GameObject(boneName);
         Transform bone = boneObject.transform;
         bone.SetParent(parent != null ? parent : transform, false);
-        bone.localPosition = localPosition;
+        bone.localPosition = parent != null
+            ? parent.InverseTransformPoint(transform.TransformPoint(localPosition))
+            : localPosition;
         bone.localRotation = Quaternion.identity;
         bones.Add(bone);
         return bone;
@@ -142,6 +144,8 @@ public sealed class CricketSkinnedCharacter : MonoBehaviour
         primitive.transform.localPosition = position;
         primitive.transform.localRotation = rotation;
         primitive.transform.localScale = scale;
+        Collider temporaryCollider = primitive.GetComponent<Collider>();
+        if (temporaryCollider != null) temporaryCollider.enabled = false;
         Mesh source = primitive.GetComponent<MeshFilter>().sharedMesh;
         int boneIndex = bones.IndexOf(bone);
         int firstVertex = vertices.Count;
