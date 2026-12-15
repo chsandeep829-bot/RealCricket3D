@@ -518,13 +518,23 @@ public static class PrototypeSceneBuilder
 
     private static void CreateBoundary(MatchManager match)
     {
-        GameObject boundary = new GameObject("BoundaryScoringTrigger");
-        boundary.transform.position = new Vector3(0f, 2f, 23f);
-        BoxCollider trigger = boundary.AddComponent<BoxCollider>();
-        trigger.isTrigger = true;
-        trigger.size = new Vector3(60f, 8f, 1f);
-        BoundaryScoringZone zone = boundary.AddComponent<BoundaryScoringZone>();
-        SetObjectReference(zone, "matchManager", match);
+        // A complete oval boundary: scoring works around the whole ground, not only one end.
+        const int segments = 80;
+        const float radiusX = 19.2f;
+        const float radiusZ = 19.2f;
+        for (int i = 0; i < segments; i++)
+        {
+            float angle = i * Mathf.PI * 2f / segments;
+            GameObject boundary = new GameObject("BoundaryScoringTrigger_" + i);
+            boundary.transform.position = new Vector3(
+                Mathf.Cos(angle) * radiusX, 2f, Mathf.Sin(angle) * radiusZ);
+            boundary.transform.rotation = Quaternion.Euler(0f, -angle * Mathf.Rad2Deg, 0f);
+            BoxCollider trigger = boundary.AddComponent<BoxCollider>();
+            trigger.isTrigger = true;
+            trigger.size = new Vector3(1.65f, 8f, 1.25f);
+            BoundaryScoringZone zone = boundary.AddComponent<BoundaryScoringZone>();
+            SetObjectReference(zone, "matchManager", match);
+        }
     }
 
     private static void CreateWicketTrigger(MatchManager match)
