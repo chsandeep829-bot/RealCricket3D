@@ -630,6 +630,7 @@ public static class PrototypeSceneBuilder
         CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
 
         GameObject scoreObject = new GameObject("Score", typeof(RectTransform), typeof(Text));
         scoreObject.transform.SetParent(canvas.transform, false);
@@ -661,6 +662,15 @@ public static class PrototypeSceneBuilder
             new Vector2(0.94f, 0.93f), pauseController.TogglePause);
         CreateMatchSetupMenu(canvas.transform, matchSetup);
         CreatePostMatchMenu(canvas.transform, postMatch);
+
+        // Do not leave gameplay controls visible behind the initial setup overlay.
+        // The setup action explicitly reveals the HUD after a match is started.
+        for (int i = 0; i < canvas.transform.childCount; i++)
+        {
+            GameObject child = canvas.transform.GetChild(i).gameObject;
+            if (child.name != "MatchSetupMenu" && child.name != "PostMatchResultPanel")
+                child.SetActive(false);
+        }
     }
 
 
@@ -670,8 +680,8 @@ public static class PrototypeSceneBuilder
             typeof(RectTransform), typeof(Image));
         panel.transform.SetParent(canvas, false);
         RectTransform panelRect = panel.GetComponent<RectTransform>();
-        panelRect.anchorMin = new Vector2(0.25f, 0.16f);
-        panelRect.anchorMax = new Vector2(0.75f, 0.84f);
+        panelRect.anchorMin = new Vector2(0.16f, 0.10f);
+        panelRect.anchorMax = new Vector2(0.84f, 0.90f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
         panel.GetComponent<Image>().color = new Color(0.015f, 0.035f, 0.075f, 0.84f);
@@ -807,7 +817,8 @@ public static class PrototypeSceneBuilder
         RectTransform rect = buttonObject.GetComponent<RectTransform>();
         rect.anchorMin = anchor;
         rect.anchorMax = anchor;
-        rect.sizeDelta = new Vector2(180f, 76f);
+        bool setupButton = parent.name == "MatchSetupMenu";
+        rect.sizeDelta = setupButton ? new Vector2(164f, 66f) : new Vector2(164f, 68f);
         rect.anchoredPosition = Vector2.zero;
 
         Image image = buttonObject.GetComponent<Image>();
@@ -825,7 +836,10 @@ public static class PrototypeSceneBuilder
         Text text = textObject.GetComponent<Text>();
         text.text = label;
         text.alignment = TextAnchor.MiddleCenter;
-        text.fontSize = 28;
+        text.fontSize = setupButton ? 20 : 24;
+        text.resizeTextForBestFit = true;
+        text.resizeTextMinSize = 14;
+        text.resizeTextMaxSize = setupButton ? 22 : 26;
         text.color = Color.white;
     }
 
