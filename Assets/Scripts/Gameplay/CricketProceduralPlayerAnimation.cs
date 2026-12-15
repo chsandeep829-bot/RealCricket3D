@@ -73,7 +73,7 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
                 Rotate(leftUpperArm, leftArmRest, new Vector3(-18f, 0f, -35f) * arc);
                 Rotate(rightUpperArm, rightArmRest, new Vector3(-92f, 0f, 48f) * arc);
                 Rotate(rightForearm, rightForearmRest, new Vector3(-38f, 0f, 0f) * arc);
-                if (bat != null) bat.localRotation = batRest * Quaternion.Euler(-78f * arc, 0f, -16f * arc);
+
             }
             else
             {
