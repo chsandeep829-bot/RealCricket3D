@@ -38,7 +38,7 @@ public sealed class CricketHomeScreen : MonoBehaviour
         GameObject hero=Panel(home.transform,"SeasonFeature",new Color(.025f,.09f,.18f,1),new Vector2(.81f,.49f),new Vector2(.30f,.55f),Vector2.zero);
         Panel(hero.transform,"GoldRule",Gold,new Vector2(.5f,.985f),new Vector2(1,.012f),Vector2.zero);
         Label(hero.transform,"3D CRICKET MATCH",new Vector2(.5f,.68f),new Vector2(420,92),31,Cyan,TextAnchor.MiddleCenter);
-        Label(hero.transform,"REAL-TIME BALL PHYSICS\\nBATTING  •  BOWLING  •  FIELDING",new Vector2(.5f,.52f),new Vector2(440,100),19,Color.white,TextAnchor.MiddleCenter);
+        Label(hero.transform,"REAL-TIME BALL PHYSICS\nBATTING  •  BOWLING  •  FIELDING",new Vector2(.5f,.52f),new Vector2(440,100),19,Color.white,TextAnchor.MiddleCenter);
         Label(hero.transform,"SEASON 01",new Vector2(.5f,.29f),new Vector2(400,42),24,Gold,TextAnchor.MiddleCenter);
         Label(hero.transform,"CHAMPIONS CUP",new Vector2(.5f,.22f),new Vector2(450,60),34,Color.white,TextAnchor.MiddleCenter);
         Label(hero.transform,"YOUR NEXT CRICKET STORY STARTS HERE",new Vector2(.5f,.15f),new Vector2(470,38),16,Color.white,TextAnchor.MiddleCenter);
@@ -58,7 +58,7 @@ public sealed class CricketHomeScreen : MonoBehaviour
     void OpenSetup(){home.SetActive(false);Reveal();if(setup!=null)setup.SetActive(true);else if(matchSetup!=null)matchSetup.StartConfiguredMatch();}
     void Tournament(){home.SetActive(false);Reveal();if(matchSetup!=null)matchSetup.CreateFourTeamTournamentAndStart();else OpenSetup();}
     void MultiplayerUnavailable(){ShowNotice("ONLINE MULTIPLAYER IS NOT READY. This version supports offline matches only. Choose Quick Match or Tournaments to play.");}
-    void ShowStatistics(){MatchManager manager=Object.FindFirstObjectByType<MatchManager>();if(manager==null){ShowNotice("No match statistics yet. Play a match first.");return;}ShowNotice("CURRENT INNINGS\\n"+manager.BattingTeamName+"\\n"+manager.Runs+"/"+manager.Wickets+"  •  "+manager.Overs+"."+manager.BallsInOver+" overs");}
+    void ShowStatistics(){MatchManager manager=Object.FindFirstObjectByType<MatchManager>();if(manager==null){ShowNotice("No match statistics yet. Play a match first.");return;}ShowNotice("CURRENT INNINGS\n"+manager.BattingTeamName+"\n"+manager.Runs+"/"+manager.Wickets+"  •  "+manager.Overs+"."+manager.BallsInOver+" overs");}
     void ShowNotice(string message)
     {
         Transform old=home.transform.Find("GameNotice");if(old!=null)Destroy(old.gameObject);
