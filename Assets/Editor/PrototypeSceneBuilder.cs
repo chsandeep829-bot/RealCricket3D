@@ -136,7 +136,14 @@ public static class PrototypeSceneBuilder
         CreateStumpingZone(new Vector3(0f, 0.8f, -6.3f), match, running);
         CreateFielderThrowSetup(match, running);
         CreateCatchFielder("LeftSlipFielder", new Vector3(-4f, 0f, -1f), match);
-        CreateCatchFielder("RightSlipFielder", new Vector3(4f, 0f, -1f), match);\n        CreateCatchFielder("Wicketkeeper", new Vector3(0f, 0f, -8.2f), match);\n        CreateCatchFielder("DeepFineLeg", new Vector3(-13f, 0f, -12f), match);\n        CreateCatchFielder("DeepSquareLeg", new Vector3(13f, 0f, -12f), match);\n        CreateCatchFielder("MidOff", new Vector3(-16f, 0f, 0f), match);\n        CreateCatchFielder("MidOn", new Vector3(16f, 0f, 0f), match);\n        CreateCatchFielder("LongOff", new Vector3(-11f, 0f, 13f), match);\n        CreateCatchFielder("LongOn", new Vector3(11f, 0f, 13f), match);
+        CreateCatchFielder("RightSlipFielder", new Vector3(4f, 0f, -1f), match);
+        CreateCatchFielder("Wicketkeeper", new Vector3(0f, 0f, -8.2f), match);
+        CreateCatchFielder("DeepFineLeg", new Vector3(-13f, 0f, -12f), match);
+        CreateCatchFielder("DeepSquareLeg", new Vector3(13f, 0f, -12f), match);
+        CreateCatchFielder("MidOff", new Vector3(-16f, 0f, 0f), match);
+        CreateCatchFielder("MidOn", new Vector3(16f, 0f, 0f), match);
+        CreateCatchFielder("LongOff", new Vector3(-11f, 0f, 13f), match);
+        CreateCatchFielder("LongOn", new Vector3(11f, 0f, 13f), match);
 
         GameObject fieldingManager = new GameObject("FieldingTeamManager");
         fieldingManager.AddComponent<FielderTeamController>();
