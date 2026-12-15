@@ -22,7 +22,7 @@ public class RunningBetweenWicketsController : MonoBehaviour
     private bool isRunning;
     private bool stopAfterCurrentRun;
 
-    private void Awake()
+    private void Start()
     {
         if (strikerBatter != null) strikerAnimation = strikerBatter.GetComponent<CricketProceduralPlayerAnimation>();
         if (nonStrikerBatter != null) nonStrikerAnimation = nonStrikerBatter.GetComponent<CricketProceduralPlayerAnimation>();
