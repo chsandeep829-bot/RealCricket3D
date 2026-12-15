@@ -26,8 +26,12 @@ public class BattingController : MonoBehaviour
 
     private void Awake()
     {
-        if (bat != null) restingRotation = bat.localRotation;
         proceduralAnimation = GetComponent<CricketProceduralPlayerAnimation>();
+    }
+
+    private void Start()
+    {
+        if (bat != null) restingRotation = bat.localRotation;
         if (proceduralAnimation != null) proceduralAnimation.SetBat(bat);
     }
 
