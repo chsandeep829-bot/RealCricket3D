@@ -22,6 +22,7 @@ public class BoundaryScoringZone : MonoBehaviour
 
         lastScoredBall = ball;
         if (!ball.MarkDeliveryResolved()) return;
-        int runsAwarded = ball.transform.position.y > 1.2f ? 6 : boundaryRuns;\n        matchManager.RecordBoundaryDelivery(runsAwarded);
+        int runsAwarded = ball.transform.position.y > 1.2f ? 6 : boundaryRuns;
+        matchManager.RecordBoundaryDelivery(runsAwarded);
     }
 }
