@@ -18,7 +18,6 @@ public sealed class CricketWicketkeeperAI : MonoBehaviour
     private CricketProceduralPlayerAnimation animationRig;
     private Vector3 homePosition;
     private float nextScan;
-    private float nextReadyAction;
     private float lastThreatTime;
     private CricketBall trackedBall;
     private bool playedReceive;
@@ -70,7 +69,7 @@ public sealed class CricketWicketkeeperAI : MonoBehaviour
         }
 
         if (Vector3.Distance(ballPosition, transform.position) <= 1.1f &&
-            !trackedBall.HasBeenHit && animationRig != null)
+            !trackedBall.HasBeenHit && animationRig != null && !playedReceive)
         {
             animationRig.PlayWicketkeeperCatch();
             playedReceive = true;
