@@ -8,11 +8,18 @@ public class ShotSelectionController : MonoBehaviour
     [SerializeField] private BattingController battingController;
     [SerializeField] private Transform shotDirection;
 
-    [Header("Aim")]
+    [Header("Shot Tuning")]
     [SerializeField, Range(-80f, 80f)] private float aimAngle = 0f;
     [SerializeField, Min(0f)] private float loftAngle = 12f;
+    [SerializeField, Range(0.1f, 1.5f)] private float defensivePower = 0.35f;
+    [SerializeField, Range(0.1f, 1.5f)] private float drivePower = 1f;
+    [SerializeField, Range(0.1f, 1.5f)] private float attackingPower = 1.15f;
+    [SerializeField, Range(0.1f, 1.5f)] private float touchPower = 0.55f;
 
     public ShotType SelectedShot { get; private set; } = ShotType.Drive;
+    public float SelectedLoftAngle => loftAngle;
+    public float SelectedAimAngle => aimAngle;
+    public bool IsLeaveSelected => SelectedShot == ShotType.Leave;
 
     public void SelectDefensive() => Select(ShotType.Defensive);
     public void SelectDrive() => Select(ShotType.Drive);
@@ -31,13 +38,10 @@ public class ShotSelectionController : MonoBehaviour
         ApplyAim();
     }
 
-    /// <summary>
-    /// A swipe aims the currently selected shot without changing its type.
-    /// Loft, Stroke, Push and Leave remain separate selections.
-    /// </summary>
+    /// <summary>A swipe aims and plays the selected shot.</summary>
     public void PlaySwipeShot(Vector2 swipe)
     {
-        if (SelectedShot == ShotType.Leave) return;
+        if (IsLeaveSelected) return;
         aimAngle = Mathf.Clamp(swipe.x, -1f, 1f) * 70f;
         ApplyAim();
         PlaySelectedShot();
@@ -45,7 +49,7 @@ public class ShotSelectionController : MonoBehaviour
 
     public void PlaySelectedShot()
     {
-        if (SelectedShot == ShotType.Leave) return;
+        if (IsLeaveSelected) return;
         ApplyAim();
         if (battingController != null) battingController.Swing();
     }
@@ -53,21 +57,62 @@ public class ShotSelectionController : MonoBehaviour
     private void Select(ShotType shot)
     {
         SelectedShot = shot;
-        if (battingController != null) battingController.SetShotPowerMultiplier(1f);
         switch (shot)
         {
-            case ShotType.Defensive: loftAngle = 2f; break;
-            case ShotType.Drive: loftAngle = 10f; break;
-            case ShotType.CoverDrive: loftAngle = 14f; aimAngle = -25f; break;
-            case ShotType.Pull: loftAngle = 18f; aimAngle = 35f; break;
-            case ShotType.Cut: loftAngle = 8f; aimAngle = 55f; break;
-            case ShotType.Sweep: loftAngle = 5f; aimAngle = 70f; break;
-            case ShotType.Lofted: loftAngle = 38f; if (battingController != null) battingController.SetShotPowerMultiplier(1.15f); break;
-            case ShotType.Stroke: loftAngle = 10f; aimAngle = 0f; break;
-            case ShotType.Push: loftAngle = 3f; aimAngle = 0f; if (battingController != null) battingController.SetShotPowerMultiplier(0.55f); break;
-            case ShotType.Leave: loftAngle = 0f; break;
+            case ShotType.Defensive:
+                loftAngle = 2f;
+                SetPower(defensivePower);
+                break;
+            case ShotType.Drive:
+                loftAngle = 10f;
+                SetPower(drivePower);
+                break;
+            case ShotType.CoverDrive:
+                loftAngle = 14f;
+                aimAngle = -25f;
+                SetPower(drivePower);
+                break;
+            case ShotType.Pull:
+                loftAngle = 18f;
+                aimAngle = 35f;
+                SetPower(attackingPower);
+                break;
+            case ShotType.Cut:
+                loftAngle = 8f;
+                aimAngle = 55f;
+                SetPower(drivePower);
+                break;
+            case ShotType.Sweep:
+                loftAngle = 5f;
+                aimAngle = 70f;
+                SetPower(touchPower);
+                break;
+            case ShotType.Lofted:
+                loftAngle = 38f;
+                SetPower(attackingPower);
+                break;
+            case ShotType.Stroke:
+                loftAngle = 10f;
+                aimAngle = 0f;
+                SetPower(drivePower);
+                break;
+            case ShotType.Push:
+                loftAngle = 3f;
+                aimAngle = 0f;
+                SetPower(touchPower);
+                break;
+            case ShotType.Leave:
+                loftAngle = 0f;
+                SetPower(1f);
+                break;
         }
         ApplyAim();
+    }
+
+    private void SetPower(float power)
+    {
+        if (battingController != null)
+            battingController.SetShotPowerMultiplier(power);
     }
 
     private void ApplyAim()
