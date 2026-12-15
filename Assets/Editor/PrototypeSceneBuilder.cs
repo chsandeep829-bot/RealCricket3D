@@ -625,8 +625,8 @@ public static class PrototypeSceneBuilder
             typeof(RectTransform), typeof(Image));
         panel.transform.SetParent(canvas, false);
         RectTransform panelRect = panel.GetComponent<RectTransform>();
-        panelRect.anchorMin = new Vector2(0.16f, 0.12f);
-        panelRect.anchorMax = new Vector2(0.84f, 0.88f);
+        panelRect.anchorMin = new Vector2(0.25f, 0.16f);
+        panelRect.anchorMax = new Vector2(0.75f, 0.84f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
         panel.GetComponent<Image>().color = new Color(0.015f, 0.035f, 0.075f, 0.84f);
@@ -651,12 +651,13 @@ public static class PrototypeSceneBuilder
             new Vector2(0.75f, 0.40f), setup.SelectTest);
 
         CreateButton(panel.transform, "TOSS",
-            new Vector2(0.50f, 0.23f), setup.PerformToss);
+            new Vector2(0.30f, 0.22f), setup.PerformToss);
         CreateButton(panel.transform, "START 4-TEAM CUP",
-            new Vector2(0.50f, 0.31f), () =>
+            new Vector2(0.70f, 0.22f), () =>
             {
                 setup.CreateFourTeamTournamentAndStart();
                 panel.SetActive(false);
+                EnableMatchHud(canvas, panel);
             });
 
         CreateButton(panel.transform, "WINNER BAT",
@@ -665,6 +666,7 @@ public static class PrototypeSceneBuilder
                 if (!setup.IsTossReady) return;
                 setup.TossWinnerChooseBat();
                 panel.SetActive(false);
+                EnableMatchHud(canvas, panel);
             });
         CreateButton(panel.transform, "WINNER BOWL",
             new Vector2(0.70f, 0.08f), () =>
@@ -672,6 +674,7 @@ public static class PrototypeSceneBuilder
                 if (!setup.IsTossReady) return;
                 setup.TossWinnerChooseBowl();
                 panel.SetActive(false);
+                EnableMatchHud(canvas, panel);
             });
     }
 
