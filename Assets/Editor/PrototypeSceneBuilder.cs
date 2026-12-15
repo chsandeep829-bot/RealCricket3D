@@ -47,7 +47,7 @@ public static class PrototypeSceneBuilder
         CricketProceduralPlayerAnimation bowlerAnimation = bowler.GetComponent<CricketProceduralPlayerAnimation>();
         GameObject nonStriker = CreatePlayer("NonStriker", new Vector3(0f, 0f, 4.8f), new Color(0.15f, 0.35f, 0.85f));
 
-        Transform bat = CreateBat(batter.transform);
+        Rigidbody batterBody = batter.AddComponent<Rigidbody>();\n        batterBody.isKinematic = true;\n        batterBody.useGravity = false;\n        Transform bat = CreateBat(batter.transform);
         CricketProceduralPlayerAnimation batterAnimation = batter.GetComponent<CricketProceduralPlayerAnimation>();
         if (batterAnimation != null) batterAnimation.SetBat(bat);
         Transform shotDirection = new GameObject("ShotDirection").transform;
@@ -133,7 +133,7 @@ public static class PrototypeSceneBuilder
         CreateStumpingZone(new Vector3(0f, 0.8f, -6.3f), match, running);
         CreateFielderThrowSetup(match, running);
         CreateCatchFielder("LeftSlipFielder", new Vector3(-4f, 0f, -1f), match);
-        CreateCatchFielder("RightSlipFielder", new Vector3(4f, 0f, -1f), match);
+        CreateCatchFielder("RightSlipFielder", new Vector3(4f, 0f, -1f), match);\n        CreateCatchFielder("Wicketkeeper", new Vector3(0f, 0f, -8.2f), match);\n        CreateCatchFielder("DeepFineLeg", new Vector3(-13f, 0f, -12f), match);\n        CreateCatchFielder("DeepSquareLeg", new Vector3(13f, 0f, -12f), match);\n        CreateCatchFielder("MidOff", new Vector3(-16f, 0f, 0f), match);\n        CreateCatchFielder("MidOn", new Vector3(16f, 0f, 0f), match);\n        CreateCatchFielder("LongOff", new Vector3(-11f, 0f, 13f), match);\n        CreateCatchFielder("LongOn", new Vector3(11f, 0f, 13f), match);
 
         GameObject fieldingManager = new GameObject("FieldingTeamManager");
         fieldingManager.AddComponent<FielderTeamController>();
@@ -774,7 +774,7 @@ public static class PrototypeSceneBuilder
     {
         GameObject fielder = CreatePlayer(name, position, new Color(0.9f, 0.72f, 0.12f));
         FielderAI fielderAI = fielder.AddComponent<FielderAI>();
-        SetFloatValue(fielderAI, "groundHeight", 1f);
+        SetFloatValue(fielderAI, "groundHeight", 0f);
         GameObject catchArea = new GameObject("CatchTrigger");
         catchArea.transform.SetParent(fielder.transform);
         catchArea.transform.localPosition = new Vector3(0f, 0.8f, 0f);
