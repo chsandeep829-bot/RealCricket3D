@@ -12,7 +12,7 @@ An original Unity 6.6 cricket simulation project for Android, developed by Sande
 
 ## Project status
 
-This repository is an actively developed prototype foundation, not a finished commercial cricket game. It contains first-pass batting, bowling, fielding, match progression, career/tournament foundations, mobile controls, and a generated greybox scene. These systems still require Unity compilation, playtesting, and Android device validation.
+This repository is an actively developed 3D cricket prototype, not a finished commercial game. The generated match scene now includes articulated low-poly 3D cricketers assembled from separate body meshes, a 3D cricket ground/stadium, stumps, ball physics, first-pass batting/bowling/fielding, match progression, career/tournament foundations and mobile controls. The character and stadium art is procedural placeholder-quality: production-quality rigged models, authored animation clips, detailed stadium/crowd assets, audio, full cricket rules, gameplay balancing and device QA are still required.
 
 **Online multiplayer is planned but not implemented.** Read [Docs/ONLINE_MULTIPLAYER.md](Docs/ONLINE_MULTIPLAYER.md) for the architecture, required Unity services setup, milestones, and validation gates.
 
