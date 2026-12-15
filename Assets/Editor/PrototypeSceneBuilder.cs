@@ -48,7 +48,9 @@ public static class PrototypeSceneBuilder
         GameObject nonStriker = CreatePlayer("NonStriker", new Vector3(0f, 0f, 4.8f), new Color(0.15f, 0.35f, 0.85f));
 
         Rigidbody batterBody = batter.AddComponent<Rigidbody>();
-        batterBody.isKinematic = true;\n        batterBody.useGravity = false;\n        Transform bat = CreateBat(batter.transform);
+        batterBody.isKinematic = true;
+        batterBody.useGravity = false;
+        Transform bat = CreateBat(batter.transform);
         CricketProceduralPlayerAnimation batterAnimation = batter.GetComponent<CricketProceduralPlayerAnimation>();
         if (batterAnimation != null) batterAnimation.SetBat(bat);
         Transform shotDirection = new GameObject("ShotDirection").transform;
