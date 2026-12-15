@@ -274,14 +274,89 @@ public static class PrototypeSceneBuilder
         floodlight.color = new Color(0.78f, 0.86f, 1f);
     }
 
+    // Builds an original articulated low-poly cricketer from separate 3D mesh parts.
+    // This is a lightweight asset-free fallback; production scanned/rigged character art
+    // and authored animation clips can replace this model without changing gameplay scripts.
     private static GameObject CreatePlayer(string name, Vector3 position, Color color)
     {
-        GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        player.name = name;
-        player.transform.position = position + Vector3.up;
-        player.transform.localScale = new Vector3(0.65f, 1f, 0.65f);
-        player.GetComponent<Renderer>().sharedMaterial = MakeMaterial(name + "Material", color);
+        GameObject player = new GameObject(name);
+        player.transform.position = position;
+        player.AddComponent<CapsuleCollider>();
+        CapsuleCollider bodyCollider = player.GetComponent<CapsuleCollider>();
+        bodyCollider.center = new Vector3(0f, 0.92f, 0f);
+        bodyCollider.height = 1.84f;
+        bodyCollider.radius = 0.31f;
+
+        Material kit = MakeMaterial(name + "_Kit", color);
+        Material trousers = MakeMaterial(name + "_Trousers", new Color(0.055f, 0.075f, 0.11f));
+        Material skin = MakeMaterial(name + "_Skin", new Color(0.62f, 0.39f, 0.25f));
+        Material pads = MakeMaterial(name + "_Pads", new Color(0.9f, 0.9f, 0.84f));
+        Material helmet = MakeMaterial(name + "_Helmet", new Color(0.08f, 0.12f, 0.19f));
+        Material shoes = MakeMaterial(name + "_Shoes", new Color(0.035f, 0.04f, 0.05f));
+        Material trim = MakeMaterial(name + "_Trim", new Color(0.92f, 0.68f, 0.16f));
+
+        CreatePlayerPart(player.transform, PrimitiveType.Capsule, "Torso",
+            new Vector3(0f, 1.22f, 0f), new Vector3(0.48f, 0.48f, 0.27f), kit);
+        CreatePlayerPart(player.transform, PrimitiveType.Sphere, "Head",
+            new Vector3(0f, 1.79f, 0.015f), new Vector3(0.25f, 0.29f, 0.24f), skin);
+        CreatePlayerPart(player.transform, PrimitiveType.Sphere, "HelmetShell",
+            new Vector3(0f, 1.94f, 0.015f), new Vector3(0.29f, 0.18f, 0.27f), helmet);
+        CreatePlayerPart(player.transform, PrimitiveType.Cube, "HelmetPeak",
+            new Vector3(0f, 1.82f, 0.25f), new Vector3(0.36f, 0.045f, 0.22f), helmet);
+
+        CreateLimb(player.transform, "LeftUpperArm", new Vector3(-0.25f, 1.42f, 0f),
+            new Vector3(-0.39f, 1.12f, 0.08f), 0.13f, kit);
+        CreateLimb(player.transform, "LeftForearm", new Vector3(-0.39f, 1.12f, 0.08f),
+            new Vector3(-0.32f, 0.91f, 0.19f), 0.105f, skin);
+        CreateLimb(player.transform, "RightUpperArm", new Vector3(0.25f, 1.42f, 0f),
+            new Vector3(0.39f, 1.13f, 0.08f), 0.13f, kit);
+        CreateLimb(player.transform, "RightForearm", new Vector3(0.39f, 1.13f, 0.08f),
+            new Vector3(0.31f, 0.91f, 0.19f), 0.105f, skin);
+        CreatePlayerPart(player.transform, PrimitiveType.Sphere, "LeftGlove",
+            new Vector3(-0.32f, 0.89f, 0.2f), new Vector3(0.14f, 0.12f, 0.13f), pads);
+        CreatePlayerPart(player.transform, PrimitiveType.Sphere, "RightGlove",
+            new Vector3(0.31f, 0.89f, 0.2f), new Vector3(0.14f, 0.12f, 0.13f), pads);
+
+        CreateLimb(player.transform, "LeftThigh", new Vector3(-0.13f, 0.82f, 0f),
+            new Vector3(-0.15f, 0.43f, 0.015f), 0.19f, trousers);
+        CreateLimb(player.transform, "RightThigh", new Vector3(0.13f, 0.82f, 0f),
+            new Vector3(0.15f, 0.43f, 0.015f), 0.19f, trousers);
+        CreateLimb(player.transform, "LeftShin", new Vector3(-0.15f, 0.43f, 0.015f),
+            new Vector3(-0.16f, 0.13f, 0.07f), 0.13f, pads);
+        CreateLimb(player.transform, "RightShin", new Vector3(0.15f, 0.43f, 0.015f),
+            new Vector3(0.16f, 0.13f, 0.07f), 0.13f, pads);
+        CreatePlayerPart(player.transform, PrimitiveType.Cube, "LeftShoe",
+            new Vector3(-0.16f, 0.075f, 0.15f), new Vector3(0.22f, 0.13f, 0.38f), shoes);
+        CreatePlayerPart(player.transform, PrimitiveType.Cube, "RightShoe",
+            new Vector3(0.16f, 0.075f, 0.15f), new Vector3(0.22f, 0.13f, 0.38f), shoes);
+        CreatePlayerPart(player.transform, PrimitiveType.Cube, "ChestStripe",
+            new Vector3(0f, 1.28f, 0.268f), new Vector3(0.055f, 0.55f, 0.018f), trim);
         return player;
+    }
+
+    private static GameObject CreatePlayerPart(Transform parent, PrimitiveType shape,
+        string partName, Vector3 localPosition, Vector3 localScale, Material material)
+    {
+        GameObject part = GameObject.CreatePrimitive(shape);
+        part.name = partName;
+        part.transform.SetParent(parent, false);
+        part.transform.localPosition = localPosition;
+        part.transform.localScale = localScale;
+        Renderer renderer = part.GetComponent<Renderer>();
+        if (renderer != null) renderer.sharedMaterial = material;
+        Collider collider = part.GetComponent<Collider>();
+        if (collider != null) Object.DestroyImmediate(collider);
+        return part;
+    }
+
+    private static void CreateLimb(Transform parent, string partName, Vector3 start,
+        Vector3 end, float width, Material material)
+    {
+        Vector3 delta = end - start;
+        GameObject limb = CreatePlayerPart(parent, PrimitiveType.Capsule, partName,
+            (start + end) * 0.5f, new Vector3(width, delta.magnitude * 0.5f + width * 0.35f, width),
+            material);
+        limb.transform.localRotation = Quaternion.FromToRotation(Vector3.up, delta.normalized);
     }
 
     private static Transform CreateBat(Transform parent)
