@@ -199,6 +199,7 @@ public static class PrototypeSceneBuilder
         Material crowdA = MakeMaterial("CrowdBlueMaterial", new Color(0.12f, 0.32f, 0.72f));
         Material crowdB = MakeMaterial("CrowdWhiteMaterial", new Color(0.82f, 0.86f, 0.92f));
         Material crowdC = MakeMaterial("CrowdGoldMaterial", new Color(0.95f, 0.62f, 0.12f));
+        Material crowdSkin = MakeMaterial("CrowdSkinMaterial", new Color(0.62f, 0.42f, 0.29f));
 
         // Four compact grandstand banks frame the playable oval without blocking the camera.
         CreateStandBank("NorthStand", new Vector3(0f, 3.2f, 25f),
@@ -219,9 +220,9 @@ public static class PrototypeSceneBuilder
                 Material crowdMaterial = (i % 3 == 0) ? crowdA :
                     (i % 3 == 1 ? crowdB : crowdC);
                 CreateCrowdCluster("NorthCrowd_" + row + "_" + i,
-                    new Vector3(x, 6.2f + row * 0.45f, 22.2f + row * 0.55f), crowdMaterial);
+                    new Vector3(x, 6.2f + row * 0.45f, 22.2f + row * 0.55f), crowdMaterial, crowdSkin);
                 CreateCrowdCluster("SouthCrowd_" + row + "_" + i,
-                    new Vector3(x, 6.2f + row * 0.45f, -22.2f - row * 0.55f), crowdMaterial);
+                    new Vector3(x, 6.2f + row * 0.45f, -22.2f - row * 0.55f), crowdMaterial, crowdSkin);
             }
         }
 
@@ -366,7 +367,7 @@ public static class PrototypeSceneBuilder
         }
     }
 
-    private static void CreateCrowdCluster(string name, Vector3 position, Material material)
+    private static void CreateCrowdCluster(string name, Vector3 position, Material material, Material skinMaterial)
     {
         GameObject crowd = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         crowd.name = name;
@@ -379,8 +380,7 @@ public static class PrototypeSceneBuilder
         head.name = name + "_Head";
         head.transform.position = position + new Vector3(0f, 0.24f, 0f);
         head.transform.localScale = new Vector3(0.17f, 0.17f, 0.17f);
-        head.GetComponent<Renderer>().sharedMaterial =
-            MakeMaterial(name + "_Skin", new Color(0.62f, 0.42f, 0.29f));
+        head.GetComponent<Renderer>().sharedMaterial = skinMaterial;
         Object.DestroyImmediate(head.GetComponent<Collider>());
     }
 
@@ -402,8 +402,9 @@ public static class PrototypeSceneBuilder
 
         Light floodlight = lamp.AddComponent<Light>();
         floodlight.type = LightType.Point;
-        floodlight.range = 32f;
-        floodlight.intensity = 3f;
+        floodlight.range = 26f;
+        floodlight.intensity = 1.6f;
+        floodlight.shadows = LightShadows.None;
         floodlight.color = new Color(0.78f, 0.86f, 1f);
     }
 
@@ -710,11 +711,11 @@ public static class PrototypeSceneBuilder
             typeof(RectTransform), typeof(Image));
         panel.transform.SetParent(canvas, false);
         RectTransform panelRect = panel.GetComponent<RectTransform>();
-        panelRect.anchorMin = new Vector2(0.16f, 0.10f);
-        panelRect.anchorMax = new Vector2(0.84f, 0.90f);
+        panelRect.anchorMin = new Vector2(0.20f, 0.16f);
+        panelRect.anchorMax = new Vector2(0.80f, 0.84f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
-        panel.GetComponent<Image>().color = new Color(0.015f, 0.035f, 0.075f, 0.84f);
+        panel.GetComponent<Image>().color = new Color(0.008f, 0.025f, 0.055f, 0.72f);
 
         CreateMenuText(panel.transform, "REALCRICKET3D  |  MATCH SETUP",
             new Vector2(0.5f, 0.88f), new Vector2(780f, 70f), 38);
