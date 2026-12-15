@@ -26,14 +26,14 @@ public sealed class CricketHomeScreen : MonoBehaviour
         Label(home.transform,"GUILD GLORY  •  PRESENTS",new Vector2(.205f,.865f),new Vector2(390,40),21,Gold,TextAnchor.MiddleLeft);
         Label(home.transform,"REAL CRICKET 3D",new Vector2(.52f,.89f),new Vector2(560,72),48,Color.white,TextAnchor.MiddleCenter);
         Label(home.transform,"PLAY  •  COMPETE  •  WIN",new Vector2(.52f,.835f),new Vector2(500,36),22,Gold,TextAnchor.MiddleCenter);
-        Pill(home.transform,"COINS  12.6K  +",new Vector2(.82f,.92f),new Vector2(220,48));
+        Pill(home.transform,"COINS  0",new Vector2(.82f,.92f),new Vector2(220,48));
         Pill(home.transform,"LEVEL  1  •  XP  0/100",new Vector2(.94f,.86f),new Vector2(260,44));
         Label(home.transform,"CHOOSE YOUR GAME",new Vector2(.205f,.765f),new Vector2(430,42),25,Cyan,TextAnchor.MiddleLeft);
         string[] titles={"QUICK MATCH","TOURNAMENTS","RCPL LEAGUE","CAREER MODE","TEST MATCH","MULTIPLAYER"};
-        string[] subs={"Play instantly","Win the trophy","Premier cricket","Build your legacy","Five-day challenge","Play with friends"};
+        string[] subs={"Play a T20 match","Four-team cup","League cup mode","Save career progress","Five-day format","Online play unavailable"};
         Color[] colors={new Color(.78f,.15f,.12f,1),Gold,new Color(.55f,.18f,.8f,1),new Color(.05f,.5f,.42f,1),new Color(.12f,.34f,.7f,1),Cyan};
         float[] xx={.145f,.345f,.545f}, yy={.575f,.345f};
-        for(int i=0;i<6;i++){int n=i;Card(home.transform,titles[i],subs[i],new Vector2(xx[i%3],yy[i/3]),colors[i],MakeTile(i),i==1?(UnityAction)Tournament:Play);}
+        UnityAction[] modeActions={QuickMatch,Tournament,League,Career,TestMatch,MultiplayerUnavailable};\n        for(int i=0;i<6;i++)Card(home.transform,titles[i],subs[i],new Vector2(xx[i%3],yy[i/3]),colors[i],MakeTile(i),modeActions[i]);
         GameObject hero=Panel(home.transform,"SeasonFeature",new Color(.025f,.09f,.18f,1),new Vector2(.81f,.49f),new Vector2(.30f,.55f),Vector2.zero);
         Panel(hero.transform,"GoldRule",Gold,new Vector2(.5f,.985f),new Vector2(1,.012f),Vector2.zero);
         Image batter=Picture(hero.transform,"OriginalBatterArt",new Vector2(.5f,.65f),new Vector2(350,380),MakeBatter());batter.preserveAspect=true;
@@ -42,9 +42,9 @@ public sealed class CricketHomeScreen : MonoBehaviour
         Label(hero.transform,"YOUR NEXT CRICKET STORY STARTS HERE",new Vector2(.5f,.15f),new Vector2(470,38),16,Color.white,TextAnchor.MiddleCenter);
         ActionButton(hero.transform,"PLAY NOW",new Vector2(.5f,.075f),new Vector2(310,58),Gold,Play);
         string[] offers={"★  DAILY REWARDS","♛  SUBSCRIPTION","✦  SUPER OFFERS","◆  STORE"};
-        for(int i=0;i<4;i++){int n=i;ActionButton(home.transform,offers[i],new Vector2(.965f,.70f-i*.125f),new Vector2(190,76),Blue,()=>{if(n==3)Play();});}
+        for(int i=0;i<4;i++){int n=i;ActionButton(home.transform,offers[i],new Vector2(.965f,.70f-i*.125f),new Vector2(190,76),Blue,()=>ShowNotice(n==0?"Daily rewards are not connected yet. No coins have been added.":n==1?"Subscriptions are not available in this offline build.":n==2?"Special offers are not available in this build.":"The in-game store is not implemented yet."));}
         string[] nav={"HOME","MY TEAM","STATISTICS","STORE","SETTINGS"};float[] nx={.12f,.31f,.50f,.69f,.88f};
-        for(int i=0;i<nav.Length;i++){int n=i;ActionButton(home.transform,nav[i],new Vector2(nx[i],.075f),new Vector2(290,72),i==0?Gold:Blue,()=>{if(n==0)return;Play();});}
+        for(int i=0;i<nav.Length;i++){int n=i;ActionButton(home.transform,nav[i],new Vector2(nx[i],.075f),new Vector2(290,72),i==0?Gold:Blue,()=>{if(n==0)return;if(n==1)ShowNotice("Choose your team from the match setup screen.");else if(n==2)ShowStatistics();else if(n==3)ShowNotice("The in-game store is not implemented yet.");else ShowNotice("Graphics settings are available from the pause menu during a match.");});}
         Label(home.transform,"MEGHA BHAI GUILD GLORY  •  CRICKET BEYOND LIMITS",new Vector2(.5f,.018f),new Vector2(900,26),15,new Color(.6f,.72f,.82f),TextAnchor.MiddleCenter);
     }
 
