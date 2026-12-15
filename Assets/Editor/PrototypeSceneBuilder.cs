@@ -877,6 +877,8 @@ public static class PrototypeSceneBuilder
     private static void CreateCatchFielder(string name, Vector3 position, MatchManager match)
     {
         GameObject fielder = CreatePlayer(name, position, new Color(0.9f, 0.72f, 0.12f));
+        if (name == "Wicketkeeper")
+            fielder.AddComponent<CricketWicketkeeperAI>();
         FielderAI fielderAI = fielder.AddComponent<FielderAI>();
         SetFloatValue(fielderAI, "groundHeight", 0f);
         GameObject catchArea = new GameObject("CatchTrigger");
