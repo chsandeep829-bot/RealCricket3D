@@ -802,7 +802,7 @@ public static class PrototypeSceneBuilder
     {
         GameObject fielder = CreatePlayer("PrototypeFielder", new Vector3(4f, 0f, 0f), Color.yellow);
         FielderAI fielderAI = fielder.AddComponent<FielderAI>();
-        SetFloatValue(fielderAI, "groundHeight", 1f);
+        SetFloatValue(fielderAI, "groundHeight", 0f);
         GameObject pickup = new GameObject("FielderPickupTrigger");
         pickup.transform.SetParent(fielder.transform);
         pickup.transform.localPosition = Vector3.zero;
