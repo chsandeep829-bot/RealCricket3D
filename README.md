@@ -8,11 +8,11 @@ An original Unity 6.6 cricket simulation project for Android, developed by Sande
 - Primary target: Android (ARM64)
 - UI dependency: Unity UI (uGUI)
 - Open the repository folder in Unity Hub and allow the Editor to finish importing and compiling.
-- Use **RealCricket3D → Build Prototype Scene** to generate the 3D prototype match scene with articulated low-poly players and a procedural stadium. This replaces the generated scene, so back up manual scene edits first.
+- Use **RealCricket3D → Build Match Stadium Scene** to generate the playable 3D match venue. This replaces the generated scene, so back up manual scene edits first.
 
 ## Project status
 
-This repository is an actively developed 3D cricket prototype, not a finished commercial game. The generated match scene now includes articulated low-poly 3D cricketers assembled from separate body meshes, a 3D cricket ground/stadium, stumps, ball physics, first-pass batting/bowling/fielding, match progression, career/tournament foundations and mobile controls. The character and stadium art is procedural placeholder-quality: production-quality rigged models, authored animation clips, detailed stadium/crowd assets, audio, full cricket rules, gameplay balancing and device QA are still required.
+This repository is an actively developed 3D cricket game project, not yet a finished commercial release. The generated match venue now has an oval boundary with LED panels and rope, marked cricket pitch and creases, mowing bands, covered grandstands, roof supports, crowd seating, sight screens, pavilion, dugouts, floodlights and a broadcast scoreboard. Playable systems include ball physics, first-pass batting/bowling/fielding, match progression, career/tournament foundations and mobile controls. Important production work remains: detailed rigged player assets and animation clips, richer animated crowds, audio/commentary, complete cricket rules, gameplay balancing, performance tuning and real-device QA.
 
 **Online multiplayer is planned but not implemented.** Read [Docs/ONLINE_MULTIPLAYER.md](Docs/ONLINE_MULTIPLAYER.md) for the architecture, required Unity services setup, milestones, and validation gates.
 
