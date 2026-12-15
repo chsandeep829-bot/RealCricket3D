@@ -44,8 +44,11 @@ public sealed class CricketMatchCameraDirector : MonoBehaviour
     {
         gameplayCameraActive = true;
         if (cameraFollow != null) cameraFollow.enabled = true;
-        cameraFollow.SetBroadcastShotMode(false);
-        SetTarget(batterTarget);
+        if (cameraFollow != null)
+        {
+            cameraFollow.SetBroadcastShotMode(false);
+            SetTarget(batterTarget);
+        }
     }
 
     private void SetTarget(Transform desired)
