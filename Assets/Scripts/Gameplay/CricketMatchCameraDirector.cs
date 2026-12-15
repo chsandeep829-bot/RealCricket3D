@@ -7,12 +7,12 @@ public sealed class CricketMatchCameraDirector : MonoBehaviour
     [SerializeField] private Transform batterTarget;
     [SerializeField, Min(0.03f)] private float scanInterval = 0.08f;
 
-    private float nextScan;
+    private float nextScan;\n    private Transform currentTarget;
 
     private void Start()
     {
         if (cameraFollow == null) cameraFollow = GetComponent<CricketCameraFollow>();
-        if (cameraFollow != null && batterTarget != null) cameraFollow.SetTarget(batterTarget);
+        if (cameraFollow != null && batterTarget != null)\n        {\n            currentTarget = batterTarget;\n            cameraFollow.SetTarget(batterTarget);\n        }
     }
 
     private void Update()
