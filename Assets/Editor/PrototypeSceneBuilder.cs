@@ -36,6 +36,8 @@ public static class PrototypeSceneBuilder
         CreateGround();
         CreatePitch();
         CreateStadium();
+        CreateVenueDetails();
+        CreatePitchMarkings();
         CreateStumps(new Vector3(0f, 0f, -5.2f), "StrikerStumps");
         CreateStumps(new Vector3(0f, 0f, 6.5f), "BowlerStumps");
 
@@ -221,6 +223,105 @@ public static class PrototypeSceneBuilder
             marker.GetComponent<Renderer>().sharedMaterial =
                 (i % 2 == 0) ? crowdB : crowdC;
         }
+    }
+
+    // Adds a complete match-venue layer: roof trusses, concourse, LED perimeter,
+    // sight screens, broadcast scoreboard, boundary rope and field markings.
+    private static void CreateVenueDetails()
+    {
+        Material concrete = MakeMaterial("VenueConcrete", new Color(0.16f, 0.19f, 0.23f));
+        Material roof = MakeMaterial("VenueRoof", new Color(0.035f, 0.055f, 0.075f));
+        Material led = MakeMaterial("LEDPerimeter", new Color(0.02f, 0.32f, 0.30f));
+        Material rope = MakeMaterial("BoundaryRope", new Color(0.96f, 0.88f, 0.62f));
+        Material screen = MakeMaterial("SightScreen", new Color(0.92f, 0.93f, 0.88f));
+        Material glass = MakeMaterial("PavilionGlass", new Color(0.10f, 0.28f, 0.38f));
+
+        // Continuous concourse and roof fascia make the four stands read as one venue.
+        CreateVenueBox("NorthConcourse", new Vector3(0f, 1.0f, 20.5f), new Vector3(48f, 1.1f, 2.2f), concrete);
+        CreateVenueBox("SouthConcourse", new Vector3(0f, 1.0f, -20.5f), new Vector3(48f, 1.1f, 2.2f), concrete);
+        CreateVenueBox("EastConcourse", new Vector3(20.5f, 1.0f, 0f), new Vector3(2.2f, 1.1f, 42f), concrete);
+        CreateVenueBox("WestConcourse", new Vector3(-20.5f, 1.0f, 0f), new Vector3(2.2f, 1.1f, 42f), concrete);
+        CreateVenueBox("NorthRoofCanopy", new Vector3(0f, 8.1f, 24.7f), new Vector3(49f, 0.42f, 7.2f), roof);
+        CreateVenueBox("SouthRoofCanopy", new Vector3(0f, 8.1f, -24.7f), new Vector3(49f, 0.42f, 7.2f), roof);
+        CreateVenueBox("EastRoofCanopy", new Vector3(24.7f, 8.1f, 0f), new Vector3(7.2f, 0.42f, 43f), roof);
+        CreateVenueBox("WestRoofCanopy", new Vector3(-24.7f, 8.1f, 0f), new Vector3(7.2f, 0.42f, 43f), roof);
+
+        // Steel roof supports and vomitory portals.
+        for (int i = 0; i < 9; i++)
+        {
+            float x = -21f + i * 5.25f;
+            CreateVenueBox("NorthRoofSupport_" + i, new Vector3(x, 6.2f, 22.1f), new Vector3(0.22f, 4.1f, 0.22f), concrete);
+            CreateVenueBox("SouthRoofSupport_" + i, new Vector3(x, 6.2f, -22.1f), new Vector3(0.22f, 4.1f, 0.22f), concrete);
+        }
+
+        // LED advertising ring and boundary rope follow an oval instead of a single box trigger.
+        for (int i = 0; i < 80; i++)
+        {
+            float angle = i * Mathf.PI * 2f / 80f;
+            Vector3 p = new Vector3(Mathf.Cos(angle) * 19.2f, 0.34f, Mathf.Sin(angle) * 19.2f);
+            GameObject panel = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            panel.name = "BoundaryLED_" + i;
+            panel.transform.position = p;
+            panel.transform.rotation = Quaternion.Euler(0f, -angle * Mathf.Rad2Deg, 0f);
+            panel.transform.localScale = new Vector3(1.52f, 0.48f, 0.16f);
+            panel.GetComponent<Renderer>().sharedMaterial = led;
+            GameObject ropeSegment = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            ropeSegment.name = "BoundaryRope_" + i;
+            ropeSegment.transform.position = new Vector3(p.x, 0.13f, p.z);
+            ropeSegment.transform.localScale = Vector3.one * 0.13f;
+            ropeSegment.GetComponent<Renderer>().sharedMaterial = rope;
+        }
+
+        CreateVenueBox("NorthSightScreen", new Vector3(0f, 3.2f, 17.2f), new Vector3(12f, 5.8f, 0.55f), screen);
+        CreateVenueBox("SouthSightScreen", new Vector3(0f, 3.2f, -17.2f), new Vector3(12f, 5.8f, 0.55f), screen);
+        CreateVenueBox("BroadcastScoreboard", new Vector3(0f, 7.3f, 28.1f), new Vector3(13f, 4.4f, 0.65f), roof);
+        CreateVenueBox("ScoreboardScreen", new Vector3(0f, 7.35f, 27.72f), new Vector3(11.8f, 3.1f, 0.08f), led);
+        GameObject scoreTextObject = new GameObject("VenueScoreboardText");
+        scoreTextObject.transform.position = new Vector3(0f, 7.35f, 27.62f);
+        scoreTextObject.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        TextMesh scoreText = scoreTextObject.AddComponent<TextMesh>();
+        scoreText.text = "REAL CRICKET 3D  |  HOME  000/0  -  AWAY  000/0";
+        scoreText.fontSize = 72;
+        scoreText.characterSize = 0.075f;
+        scoreText.anchor = TextAnchor.MiddleCenter;
+        scoreText.alignment = TextAlignment.Center;
+        scoreText.color = Color.white;
+
+        // Glass-fronted pavilion and team dugouts add recognizable cricket-ground landmarks.
+        CreateVenueBox("PavilionBase", new Vector3(0f, 2.1f, 30.8f), new Vector3(18f, 4.2f, 3.5f), concrete);
+        CreateVenueBox("PavilionGlassFront", new Vector3(0f, 2.3f, 28.98f), new Vector3(15.5f, 2.8f, 0.08f), glass);
+        CreateVenueBox("HomeDugout", new Vector3(-13.5f, 0.8f, -13.2f), new Vector3(6.2f, 1.6f, 2.2f), concrete);
+        CreateVenueBox("AwayDugout", new Vector3(13.5f, 0.8f, -13.2f), new Vector3(6.2f, 1.6f, 2.2f), concrete);
+    }
+
+    private static void CreatePitchMarkings()
+    {
+        Material white = MakeMaterial("PitchLineMaterial", new Color(0.96f, 0.95f, 0.86f));
+        Material grass = MakeMaterial("MowingStripeMaterial", new Color(0.16f, 0.42f, 0.19f));
+        // Alternating cut bands create visible outfield mowing patterns at broadcast distance.
+        for (int i = 0; i < 10; i++)
+        {
+            float z = -18f + i * 4f;
+            CreateVenueBox("MowingStripe_" + i, new Vector3(0f, 0.012f, z), new Vector3(37.5f, 0.012f, 1.95f), grass);
+        }
+        // Crease lines, return creases and pitch centre marks.
+        CreateVenueBox("StrikerPoppingCrease", new Vector3(0f, 0.061f, -4.15f), new Vector3(2.65f, 0.018f, 0.055f), white);
+        CreateVenueBox("BowlerPoppingCrease", new Vector3(0f, 0.061f, 5.15f), new Vector3(2.65f, 0.018f, 0.055f), white);
+        CreateVenueBox("StrikerReturnLeft", new Vector3(-1.22f, 0.061f, -3.72f), new Vector3(0.055f, 0.018f, 0.9f), white);
+        CreateVenueBox("StrikerReturnRight", new Vector3(1.22f, 0.061f, -3.72f), new Vector3(0.055f, 0.018f, 0.9f), white);
+        CreateVenueBox("BowlerReturnLeft", new Vector3(-1.22f, 0.061f, 4.72f), new Vector3(0.055f, 0.018f, 0.9f), white);
+        CreateVenueBox("BowlerReturnRight", new Vector3(1.22f, 0.061f, 4.72f), new Vector3(0.055f, 0.018f, 0.9f), white);
+        CreateVenueBox("PitchCentreMark", new Vector3(0f, 0.061f, 0.5f), new Vector3(0.08f, 0.018f, 0.22f), white);
+    }
+
+    private static GameObject CreateVenueBox(string name, Vector3 position, Vector3 scale, Material material)
+    {
+        GameObject item = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        item.name = name;
+        item.transform.position = position;
+        item.transform.localScale = scale;
+        item.GetComponent<Renderer>().sharedMaterial = material;
+        return item;
     }
 
     private static void CreateStandBank(string name, Vector3 position, Vector3 scale,
