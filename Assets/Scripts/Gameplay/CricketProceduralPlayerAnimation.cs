@@ -31,7 +31,10 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
 
     private Transform FindPart(Transform current, string partName)
     {
-        return current != null ? current : transform.Find(partName);
+        if (current != null) return current;
+        foreach (Transform child in GetComponentsInChildren<Transform>(true))
+            if (child.name == partName) return child;
+        return null;
     }
 
     private void CacheRestPose()
@@ -59,13 +62,16 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
 
     public void PlayBattingSwing() { action = 1; actionTime = 0f; }
     public void PlayBowlingAction() { action = 2; actionTime = 0f; }
+    public void PlayWicketkeeperCatch() { action = 3; actionTime = 0f; }
+    public void PlayWicketkeeperDive() { action = 4; actionTime = 0f; }
+    public void PlayWicketkeeperReady() { action = 5; actionTime = 0f; }
 
     private void Update()
     {
         if (action != 0)
         {
             actionTime += Time.deltaTime;
-            float duration = action == 1 ? 0.46f : 0.72f;
+            float duration = action == 1 ? 0.46f : action == 2 ? 0.72f : action == 3 ? 0.42f : action == 4 ? 0.62f : 0.8f;
             float phase = Mathf.Clamp01(actionTime / duration);
             float arc = Mathf.Sin(phase * Mathf.PI);
             if (action == 1)
@@ -75,11 +81,25 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
                 Rotate(rightForearm, rightForearmRest, new Vector3(-38f, 0f, 0f) * arc);
 
             }
-            else
+            else if (action == 2)
             {
                 Rotate(leftUpperArm, leftArmRest, new Vector3(-65f, 0f, -22f) * arc);
                 Rotate(rightUpperArm, rightArmRest, new Vector3(105f, 0f, 28f) * arc);
                 Rotate(rightForearm, rightForearmRest, new Vector3(-70f, 0f, 0f) * arc);
+            }
+            else if (action == 3 || action == 5)
+            {
+                Rotate(leftUpperArm, leftArmRest, new Vector3(-52f, 0f, -25f) * arc);
+                Rotate(rightUpperArm, rightArmRest, new Vector3(-52f, 0f, 25f) * arc);
+                Rotate(leftForearm, leftForearmRest, new Vector3(-25f, 0f, 0f) * arc);
+                Rotate(rightForearm, rightForearmRest, new Vector3(-25f, 0f, 0f) * arc);
+            }
+            else
+            {
+                Rotate(leftUpperArm, leftArmRest, new Vector3(-85f, 0f, -75f) * arc);
+                Rotate(rightUpperArm, rightArmRest, new Vector3(-85f, 0f, 75f) * arc);
+                Rotate(leftThigh, leftLegRest, new Vector3(35f, 0f, -25f) * arc);
+                Rotate(rightThigh, rightLegRest, new Vector3(-20f, 0f, 20f) * arc);
             }
             if (phase >= 1f)
             {
