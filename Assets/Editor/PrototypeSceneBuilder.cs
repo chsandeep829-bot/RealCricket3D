@@ -412,6 +412,31 @@ public static class PrototypeSceneBuilder
     // and authored animation clips can replace this model without changing gameplay scripts.
     private static GameObject CreatePlayer(string name, Vector3 position, Color color)
     {
+        string importedPrefabPath = "Assets/Art/Characters/Prefabs/" + name + ".prefab";
+        GameObject importedPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(importedPrefabPath);
+        if (importedPrefab != null)
+        {
+            GameObject importedPlayer = PrefabUtility.InstantiatePrefab(importedPrefab) as GameObject;
+            if (importedPlayer != null)
+            {
+                importedPlayer.name = name;
+                importedPlayer.transform.position = position;
+                if (importedPlayer.GetComponent<CapsuleCollider>() == null)
+                {
+                    CapsuleCollider importedCollider = importedPlayer.AddComponent<CapsuleCollider>();
+                    importedCollider.center = new Vector3(0f, 0.92f, 0f);
+                    importedCollider.height = 1.84f;
+                    importedCollider.radius = 0.31f;
+                }
+                if (importedPlayer.GetComponent<CricketHumanoidAnimationBridge>() == null &&
+                    importedPlayer.GetComponentInChildren<Animator>() != null)
+                    importedPlayer.AddComponent<CricketHumanoidAnimationBridge>();
+                if (importedPlayer.GetComponent<CricketProceduralPlayerAnimation>() == null)
+                    importedPlayer.AddComponent<CricketProceduralPlayerAnimation>();
+                return importedPlayer;
+            }
+        }
+
         GameObject player = new GameObject(name);
         player.transform.position = position;
         player.AddComponent<CapsuleCollider>();
