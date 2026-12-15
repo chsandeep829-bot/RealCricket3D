@@ -54,14 +54,24 @@ public static class CricketFbxAssetPipeline
             if (clips.Length > 0)
             {
                 string controllerPath = ControllerFolder + "/" + instance.name + "_Animator.controller";
+                if (AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath) != null)
+                    AssetDatabase.DeleteAsset(controllerPath);
                 AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
                 AnimatorStateMachine machine = controller.layers[0].stateMachine;
                 bool first = true;
                 foreach (AnimationClip clip in clips)
                 {
-                    AnimatorState state = machine.AddState(clip.name); state.motion = clip;
+                    if (clip == null) continue;
+                    AnimatorState state = machine.AddState(clip.name);
+                    state.motion = clip;
                     if (first) { machine.defaultState = state; first = false; }
                 }
+                AddActionAlias(machine, clips, "Idle", new[] { "idle", "stand", "wait" });
+                AddActionAlias(machine, clips, "Run", new[] { "run", "jog", "sprint", "locomotion" });
+                AddActionAlias(machine, clips, "Batting", new[] { "bat", "hit", "swing", "shot" });
+                AddActionAlias(machine, clips, "Bowling", new[] { "bowl", "throw", "delivery" });
+                AddActionAlias(machine, clips, "Catch", new[] { "catch", "receive", "pickup" });
+                AddActionAlias(machine, clips, "Dive", new[] { "dive", "save", "slide" });
                 animator.runtimeAnimatorController = controller;
             }
             else Debug.LogWarning("[Cricket FBX] Rig imported but no embedded clips found: " + path);
@@ -73,6 +83,17 @@ public static class CricketFbxAssetPipeline
         AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
         EditorUtility.DisplayDialog("Cricket FBX Import", "Created " + imported + " rigged prefab(s). Skipped " + skipped + ". Static meshes without weighted bones are not accepted.", "OK");
     }
+    private static void AddActionAlias(AnimatorStateMachine machine, AnimationClip[] clips,
+        string stateName, string[] keywords)
+    {
+        AnimationClip match = clips.FirstOrDefault(clip =>
+            clip != null && keywords.Any(keyword =>
+                clip.name.IndexOf(keyword, System.StringComparison.OrdinalIgnoreCase) >= 0));
+        if (match == null || machine.states.Any(state => state.state.name == stateName)) return;
+        AnimatorState alias = machine.AddState(stateName);
+        alias.motion = match;
+    }
+
     private static void EnsureFolder(string path)
     {
         if (AssetDatabase.IsValidFolder(path)) return;
