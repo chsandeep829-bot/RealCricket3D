@@ -121,6 +121,9 @@ public static class PrototypeSceneBuilder
         cameraObject.transform.rotation = Quaternion.Euler(18f, 0f, 0f);
         CricketCameraFollow follow = cameraObject.AddComponent<CricketCameraFollow>();
         SetObjectReference(follow, "target", batter.transform);
+        CricketMatchCameraDirector cameraDirector = cameraObject.AddComponent<CricketMatchCameraDirector>();
+        SetObjectReference(cameraDirector, "cameraFollow", follow);
+        SetObjectReference(cameraDirector, "batterTarget", batter.transform);
 
         CreateLighting();
         RunningBetweenWicketsController running = matchObject.AddComponent<RunningBetweenWicketsController>();
