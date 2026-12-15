@@ -19,9 +19,11 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
     private bool running;
     private float actionTime;
     private int action;
+    private CricketHumanoidAnimationBridge humanoidBridge;
 
     private void Start()
     {
+        humanoidBridge = GetComponent<CricketHumanoidAnimationBridge>();
         leftUpperArm = FindPart(leftUpperArm, "LeftUpperArm");
         rightUpperArm = FindPart(rightUpperArm, "RightUpperArm");
         leftThigh = FindPart(leftThigh, "LeftThigh");
@@ -63,17 +65,43 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
     public void SetRunning(bool value)
     {
         running = value;
+        if (humanoidBridge != null && humanoidBridge.HasAnimator)
+        {
+            humanoidBridge.SetRunning(value);
+            return;
+        }
         if (!running && action == 0) RestorePose();
     }
 
-    public void PlayBattingSwing() { action = 1; actionTime = 0f; }
-    public void PlayBowlingAction() { action = 2; actionTime = 0f; }
-    public void PlayWicketkeeperCatch() { action = 3; actionTime = 0f; }
-    public void PlayWicketkeeperDive() { action = 4; actionTime = 0f; }
-    public void PlayWicketkeeperReady() { action = 5; actionTime = 0f; }
+    public void PlayBattingSwing()
+    {
+        if (humanoidBridge != null && humanoidBridge.HasAnimator) { humanoidBridge.PlayBatting(); return; }
+        action = 1; actionTime = 0f;
+    }
+    public void PlayBowlingAction()
+    {
+        if (humanoidBridge != null && humanoidBridge.HasAnimator) { humanoidBridge.PlayBowling(); return; }
+        action = 2; actionTime = 0f;
+    }
+    public void PlayWicketkeeperCatch()
+    {
+        if (humanoidBridge != null && humanoidBridge.HasAnimator) { humanoidBridge.PlayKeeperCatch(); return; }
+        action = 3; actionTime = 0f;
+    }
+    public void PlayWicketkeeperDive()
+    {
+        if (humanoidBridge != null && humanoidBridge.HasAnimator) { humanoidBridge.PlayKeeperDive(); return; }
+        action = 4; actionTime = 0f;
+    }
+    public void PlayWicketkeeperReady()
+    {
+        if (humanoidBridge != null && humanoidBridge.HasAnimator) { humanoidBridge.PlayKeeperReady(); return; }
+        action = 5; actionTime = 0f;
+    }
 
     private void Update()
     {
+        if (humanoidBridge != null && humanoidBridge.HasAnimator) return;
         if (action != 0)
         {
             actionTime += Time.deltaTime;
