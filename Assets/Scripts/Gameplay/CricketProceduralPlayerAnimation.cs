@@ -11,9 +11,11 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
     [SerializeField] private Transform leftForearm;
     [SerializeField] private Transform rightForearm;
     [SerializeField] private Transform bat;
+    [SerializeField] private Transform spine;
+    [SerializeField] private Transform hips;
 
     private Quaternion leftArmRest, rightArmRest, leftLegRest, rightLegRest;
-    private Quaternion leftForearmRest, rightForearmRest, batRest;
+    private Quaternion leftForearmRest, rightForearmRest, batRest, spineRest, hipsRest;
     private bool running;
     private float actionTime;
     private int action;
@@ -26,6 +28,8 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
         rightThigh = FindPart(rightThigh, "RightThigh");
         leftForearm = FindPart(leftForearm, "LeftForearm");
         rightForearm = FindPart(rightForearm, "RightForearm");
+        spine = FindPart(spine, "Spine");
+        hips = FindPart(hips, "Hips");
         CacheRestPose();
     }
 
@@ -46,6 +50,8 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
         if (leftForearm != null) leftForearmRest = leftForearm.localRotation;
         if (rightForearm != null) rightForearmRest = rightForearm.localRotation;
         if (bat != null) batRest = bat.localRotation;
+        if (spine != null) spineRest = spine.localRotation;
+        if (hips != null) hipsRest = hips.localRotation;
     }
 
     public void SetBat(Transform value)
@@ -76,6 +82,8 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
             float arc = Mathf.Sin(phase * Mathf.PI);
             if (action == 1)
             {
+                Rotate(spine, spineRest, new Vector3(-12f, 26f, 0f) * arc);
+                Rotate(hips, hipsRest, new Vector3(-4f, 12f, 0f) * arc);
                 Rotate(leftUpperArm, leftArmRest, new Vector3(-18f, 0f, -35f) * arc);
                 Rotate(rightUpperArm, rightArmRest, new Vector3(-92f, 0f, 48f) * arc);
                 Rotate(rightForearm, rightForearmRest, new Vector3(-38f, 0f, 0f) * arc);
@@ -83,12 +91,16 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
             }
             else if (action == 2)
             {
+                Rotate(spine, spineRest, new Vector3(-22f, -32f, 0f) * arc);
+                Rotate(hips, hipsRest, new Vector3(-8f, -16f, 0f) * arc);
                 Rotate(leftUpperArm, leftArmRest, new Vector3(-65f, 0f, -22f) * arc);
                 Rotate(rightUpperArm, rightArmRest, new Vector3(105f, 0f, 28f) * arc);
                 Rotate(rightForearm, rightForearmRest, new Vector3(-70f, 0f, 0f) * arc);
             }
             else if (action == 3 || action == 5)
             {
+                Rotate(spine, spineRest, new Vector3(18f, 0f, 0f) * arc);
+                Rotate(hips, hipsRest, new Vector3(14f, 0f, 0f) * arc);
                 Rotate(leftUpperArm, leftArmRest, new Vector3(-52f, 0f, -25f) * arc);
                 Rotate(rightUpperArm, rightArmRest, new Vector3(-52f, 0f, 25f) * arc);
                 Rotate(leftForearm, leftForearmRest, new Vector3(-25f, 0f, 0f) * arc);
@@ -96,6 +108,8 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
             }
             else
             {
+                Rotate(spine, spineRest, new Vector3(8f, 0f, 0f) * arc);
+                Rotate(hips, hipsRest, new Vector3(18f, 0f, 0f) * arc);
                 Rotate(leftUpperArm, leftArmRest, new Vector3(-85f, 0f, -75f) * arc);
                 Rotate(rightUpperArm, rightArmRest, new Vector3(-85f, 0f, 75f) * arc);
                 Rotate(leftThigh, leftLegRest, new Vector3(35f, 0f, -25f) * arc);
@@ -128,6 +142,8 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
         Rotate(leftForearm, leftForearmRest, Vector3.zero);
         Rotate(rightForearm, rightForearmRest, Vector3.zero);
         if (bat != null) bat.localRotation = batRest;
+        if (spine != null) spine.localRotation = spineRest;
+        if (hips != null) hips.localRotation = hipsRest;
     }
 
     private static void Rotate(Transform part, Quaternion rest, Vector3 offset)
