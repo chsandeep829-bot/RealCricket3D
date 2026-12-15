@@ -147,8 +147,8 @@ public static class PrototypeSceneBuilder
         {
             EditorUtility.DisplayDialog(
                 "RealCricket3D",
-                "Prototype scene created at " + ScenePath +
-                "\nPress Play to test the greybox scene. Replace primitive models and tune physics before treating it as a finished game.",
+                "3D prototype scene created at " + ScenePath +
+                "\nPress Play to test the articulated low-poly players and stadium. Replace procedural art with licensed production assets and tune physics before release.",
                 "OK");
         }
     }
