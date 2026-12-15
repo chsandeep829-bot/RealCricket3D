@@ -20,7 +20,7 @@ public sealed class CricketProceduralPlayerAnimation : MonoBehaviour
     private float actionTime;
     private int action;
 
-    private void Awake()
+    private void Start()
     {
         leftUpperArm = FindPart(leftUpperArm, "LeftUpperArm");
         rightUpperArm = FindPart(rightUpperArm, "RightUpperArm");
