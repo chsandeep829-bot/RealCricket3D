@@ -15,7 +15,7 @@ public static class PrototypeSceneBuilder
     private const string BallPrefabPath = PrefabFolder + "/CricketBall.prefab";
     private const string ScenePath = SceneFolder + "/CricketPrototype.unity";
 
-    [MenuItem("RealCricket3D/Build Prototype Scene")]
+    [MenuItem("RealCricket3D/Build Match Stadium Scene")]
     public static void BuildPrototypeScene()
     {
         BuildPrototypeSceneInternal(true);
@@ -149,8 +149,8 @@ public static class PrototypeSceneBuilder
         {
             EditorUtility.DisplayDialog(
                 "RealCricket3D",
-                "3D prototype scene created at " + ScenePath +
-                "\nPress Play to test the articulated low-poly players and stadium. Replace procedural art with licensed production assets and tune physics before release.",
+                "3D cricket match stadium scene created at " + ScenePath +
+                "\nThe generated venue includes covered stands, crowd seating, boundary LED panels, pitch markings, pavilion and broadcast scoreboard. Replace procedural character art with rigged production assets before commercial release.",
                 "OK");
         }
     }
