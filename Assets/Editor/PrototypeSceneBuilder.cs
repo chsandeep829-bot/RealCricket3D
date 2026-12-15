@@ -488,6 +488,10 @@ public static class PrototypeSceneBuilder
         jerseyNumber.color = new Color(1f, 0.82f, 0.28f);
         jerseyNumber.text = name == "Bowler" ? "07" : "18";
 
+        CricketSkinnedCharacter skinnedCharacter = player.AddComponent<CricketSkinnedCharacter>();
+        SerializedObject rigSettings = new SerializedObject(skinnedCharacter);
+        rigSettings.FindProperty("kitColor").colorValue = color;
+        rigSettings.ApplyModifiedPropertiesWithoutUndo();
         player.AddComponent<CricketProceduralPlayerAnimation>();
         return player;
     }
