@@ -18,6 +18,7 @@ public class BattingController : MonoBehaviour
     [SerializeField, Range(0.01f, 0.5f)] private float timingWindow = 0.24f;
     [SerializeField] private Text timingFeedback;
 
+    private CricketProceduralPlayerAnimation proceduralAnimation;
     private float shotPowerMultiplier = 1f;
     private Quaternion restingRotation;
     private bool isSwinging;
@@ -26,6 +27,8 @@ public class BattingController : MonoBehaviour
     private void Awake()
     {
         if (bat != null) restingRotation = bat.localRotation;
+        proceduralAnimation = GetComponent<CricketProceduralPlayerAnimation>();
+        if (proceduralAnimation != null) proceduralAnimation.SetBat(bat);
     }
 
     private void Update()
@@ -49,6 +52,7 @@ public class BattingController : MonoBehaviour
     {
         isSwinging = true;
         swingProgress = 0f;
+        if (proceduralAnimation != null) proceduralAnimation.PlayBattingSwing();
         if (playerAnimator != null) playerAnimator.PlayBat();
         Quaternion target = restingRotation * Quaternion.Euler(swingRotation);
         float elapsed = 0f;
