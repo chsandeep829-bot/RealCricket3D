@@ -1,6 +1,6 @@
 # Unity scene assembly guide
 
-The editor scene generator creates a playable 3D prototype scene with articulated low-poly cricketers, a procedural stadium, pitch, stumps, ball prefab and connected gameplay scripts. The characters are built from separate mesh primitives rather than imported player assets; they are a visual prototype, not production-quality scanned/rigged characters or a substitute for authored animation clips.
+The editor scene generator creates a playable 3D match stadium scene with articulated low-poly cricketers, a procedural stadium, pitch, stumps, ball prefab and connected gameplay scripts. The characters are built from separate mesh primitives rather than imported player assets; they are a visual prototype, not production-quality scanned/rigged characters or a substitute for authored animation clips.
 
 ## 1. Create the project
 - Install Unity Hub and a supported Unity Editor with Android Build Support if Android is the target.
@@ -10,7 +10,7 @@ The editor scene generator creates a playable 3D prototype scene with articulate
 
 ## 2. Generate the 3D cricket scene
 - Open the project in Unity Editor and wait for script compilation.
-- Select **RealCricket3D → Build Prototype Scene**. The generator writes `Assets/Scenes/CricketPrototype.unity` and creates the ball prefab.
+- Select **RealCricket3D → Build Match Stadium Scene**. The generator writes `Assets/Scenes/CricketPrototype.unity` and creates the ball prefab.
 - The generated batter, bowler and non-striker use articulated low-poly body parts, kit, helmet, pads, gloves and shoes. Their visual geometry is generated from Unity meshes at editor time.
 - The stadium, stands, crowd placeholders, floodlights, pitch, boundary and wickets are also generated procedurally. They are intentionally lightweight for Android.
 - The generated scene is a 3D prototype. For a commercial-quality release, replace the procedural characters with properly licensed rigged cricket models and add authored batting, bowling, running, catching and fielding animation clips.
