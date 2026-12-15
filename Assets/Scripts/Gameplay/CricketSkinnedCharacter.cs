@@ -150,6 +150,8 @@ public sealed class CricketSkinnedCharacter : MonoBehaviour
         primitive.transform.localScale = scale;
         Collider temporaryCollider = primitive.GetComponent<Collider>();
         if (temporaryCollider != null) temporaryCollider.enabled = false;
+        Renderer temporaryRenderer = primitive.GetComponent<Renderer>();
+        if (temporaryRenderer != null) temporaryRenderer.enabled = false;
         Mesh source = primitive.GetComponent<MeshFilter>().sharedMesh;
         int boneIndex = bones.IndexOf(bone);
         int firstVertex = vertices.Count;
