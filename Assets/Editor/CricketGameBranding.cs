@@ -62,6 +62,18 @@ public static class CricketGameBranding
             Texture2D[] iconSet = new Texture2D[iconSizes.Length];
             for (int i = 0; i < iconSet.Length; i++) iconSet[i] = icon;
             PlayerSettings.SetIcons(NamedBuildTarget.Android, iconSet, IconKind.Application);
+
+            PlatformIconKind[] iconKinds = PlayerSettings.GetSupportedIconKinds(NamedBuildTarget.Android);
+            foreach (PlatformIconKind iconKind in iconKinds)
+            {
+                PlatformIcon[] platformIcons = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, iconKind);
+                foreach (PlatformIcon platformIcon in platformIcons)
+                {
+                    for (int layer = 0; layer < platformIcon.maxLayerCount; layer++)
+                        platformIcon.SetTexture(icon, layer);
+                }
+                PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, iconKind, platformIcons);
+            }
         }
 
         PlayerSettings.productName = "Sandeep Cricket 3D";
