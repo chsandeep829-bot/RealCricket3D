@@ -44,9 +44,12 @@ public static class PrototypeSceneBuilder
         GameObject batter = CreatePlayer("Batter", new Vector3(0f, 0f, -3.8f), Color.blue);
         GameObject bowler = CreatePlayer("Bowler", new Vector3(0f, 0f, 7.8f), Color.red);
         bowler.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        CricketProceduralPlayerAnimation bowlerAnimation = bowler.GetComponent<CricketProceduralPlayerAnimation>();
         GameObject nonStriker = CreatePlayer("NonStriker", new Vector3(0f, 0f, 4.8f), new Color(0.15f, 0.35f, 0.85f));
 
         Transform bat = CreateBat(batter.transform);
+        CricketProceduralPlayerAnimation batterAnimation = batter.GetComponent<CricketProceduralPlayerAnimation>();
+        if (batterAnimation != null) batterAnimation.SetBat(bat);
         Transform shotDirection = new GameObject("ShotDirection").transform;
         shotDirection.SetParent(batter.transform);
         shotDirection.localPosition = Vector3.zero;
@@ -84,10 +87,12 @@ public static class PrototypeSceneBuilder
         BowlingController bowling = bowlingObject.AddComponent<BowlingController>();
         SetObjectReference(bowling, "ballPrefab", ballPrefab);
         SetObjectReference(bowling, "releasePoint", release.transform);
+        SetObjectReference(bowling, "playerAnimation", bowlerAnimation);
 
         BowlingVariationController variations = bowlingObject.AddComponent<BowlingVariationController>();
         SetObjectReference(variations, "ballPrefab", ballPrefab);
         SetObjectReference(variations, "releasePoint", release.transform);
+        SetObjectReference(variations, "playerAnimation", bowlerAnimation);
         ConfigureBowlingProfiles(variations);
 
         BattingController batting = batter.AddComponent<BattingController>();
@@ -432,6 +437,7 @@ public static class PrototypeSceneBuilder
             new Vector3(0.16f, 0.075f, 0.15f), new Vector3(0.22f, 0.13f, 0.38f), shoes);
         CreatePlayerPart(player.transform, PrimitiveType.Cube, "ChestStripe",
             new Vector3(0f, 1.28f, 0.268f), new Vector3(0.055f, 0.55f, 0.018f), trim);
+        player.AddComponent<CricketProceduralPlayerAnimation>();
         return player;
     }
 
