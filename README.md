@@ -21,3 +21,8 @@ This repository is an actively developed 3D cricket game project, not yet a fini
 See [Docs/ANDROID_BUILD.md](Docs/ANDROID_BUILD.md) for the Unity license and Android signing secret setup and APK download steps. The workflow is `.github/workflows/android-apk.yml`; run it from the repository's **Actions** tab.
 
 A successful APK build is not proof that gameplay or online multiplayer is complete. Original production-quality player/stadium assets, complete cricket rules, gameplay balancing, multiplayer services, and Android device testing remain unfinished.
+
+
+## Branding and 3D presentation update
+
+The Android build now generates an original Sandeep Cricket 3D launcher icon and applies the product name `Sandeep Cricket 3D`. The generated match scene has additional crowd silhouettes with heads, player helmet grille and jersey details, cricket-ball seam detail, and stadium lighting improvements. These are original procedural assets intended to keep the project self-contained and mobile-friendly. They are not scanned photorealistic player models or motion-captured animation assets.
