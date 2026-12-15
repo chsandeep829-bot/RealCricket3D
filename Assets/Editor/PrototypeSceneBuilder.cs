@@ -629,7 +629,7 @@ public static class PrototypeSceneBuilder
         panelRect.anchorMax = new Vector2(0.84f, 0.88f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
-        panel.GetComponent<Image>().color = new Color(0.025f, 0.055f, 0.10f, 0.97f);
+        panel.GetComponent<Image>().color = new Color(0.015f, 0.035f, 0.075f, 0.84f);
 
         CreateMenuText(panel.transform, "REALCRICKET3D  |  MATCH SETUP",
             new Vector2(0.5f, 0.88f), new Vector2(780f, 70f), 38);
@@ -673,6 +673,16 @@ public static class PrototypeSceneBuilder
                 setup.TossWinnerChooseBowl();
                 panel.SetActive(false);
             });
+    }
+
+    private static void EnableMatchHud(Transform canvas, GameObject setupPanel)
+    {
+        for (int i = 0; i < canvas.childCount; i++)
+        {
+            GameObject child = canvas.GetChild(i).gameObject;
+            if (child != setupPanel && child.name != "PostMatchResultPanel")
+                child.SetActive(true);
+        }
     }
 
     private static Text CreateMenuText(Transform parent, string value, Vector2 anchor,
